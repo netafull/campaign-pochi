@@ -1,0 +1,16 @@
+{
+ "id": "pr-009225",
+ "chain": "kura",
+ "title": "「かに」フェア連動 QRクーポン",
+ "category": "クーポン",
+ "start_date": "2026-12-10",
+ "end_date": "2026-12-23",
+ "benefit": "対象商品が一皿無料",
+ "conditions_note": "1会計税込1,000円以上、数量限定",
+ "official_url": "https://www.kurasushi.co.jp/author/009225.html",
+ "source_url": "https://www.kurasushi.co.jp/author/009225.html",
+ "first_seen": "2026-12-09",
+ "last_seen": "2026-12-09",
+ "status": "active",
+ "missed_runs": 0
+}

@@ -1,0 +1,16 @@
+{
+ "id": "app_kirin2611",
+ "chain": "seven",
+ "title": "【アプリ限定】お酒を買うと対象のビール50円引きクーポン当たる！",
+ "category": "抽選・プレゼント",
+ "start_date": "2026-11-04",
+ "end_date": "2026-12-22",
+ "benefit": "50円引き",
+ "conditions_note": "アプリ限定",
+ "official_url": "https://www.sej.co.jp/cmp/app_kirin2611.html",
+ "source_url": "https://www.sej.co.jp/cmp/?vm=r",
+ "first_seen": "2026-12-09",
+ "last_seen": "2026-12-09",
+ "status": "active",
+ "missed_runs": 0
+}

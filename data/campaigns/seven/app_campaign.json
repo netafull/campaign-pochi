@@ -1,0 +1,16 @@
+{
+ "id": "app_campaign",
+ "chain": "seven",
+ "title": "【アプリ限定】買うほどランクアップチャレンジ",
+ "category": "ポイント",
+ "start_date": "2026-12-01",
+ "end_date": "2027-01-31",
+ "benefit": null,
+ "conditions_note": "アプリ限定",
+ "official_url": "https://www.sej.co.jp/cmp/app_campaign.html",
+ "source_url": "https://www.sej.co.jp/cmp/?vm=r",
+ "first_seen": "2026-12-09",
+ "last_seen": "2026-12-09",
+ "status": "active",
+ "missed_runs": 0
+}

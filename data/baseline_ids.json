@@ -1,0 +1,77 @@
+{
+ "seven": [
+  "app_asahi2612",
+  "app_campaign",
+  "app_kirin2611",
+  "app_kmc2611",
+  "app_ktb",
+  "app_lottery2612",
+  "app_mlcp",
+  "app_suntory2612",
+  "burrito2612",
+  "chkn2612",
+  "fr_ck2612",
+  "hotdrink2610",
+  "kigd2612",
+  "krlbr2611",
+  "mcc2611",
+  "okwr",
+  "sauna2611",
+  "sntt_sweets2612",
+  "tt2611"
+ ],
+ "familymart": [
+  "2022_famipay-yokoku",
+  "2503_famipay-welcome_cp",
+  "2607_takarazuka_ticket_cp",
+  "2609_famipay-stamp_cw-47socks",
+  "2611_famipay-mustbuy_hot-drink_cp",
+  "2611_famipay-stamp_befirst_cp",
+  "2611_famipay-stamp_kusuriyanohitorigoto_cp",
+  "2611_kusuriyanohitorigoto_cp",
+  "2611_newyearcard_cp",
+  "2612_beerfamikara_cp",
+  "2612_colahotsnack_cp",
+  "2612_famipay-friend_cp",
+  "2612_famipay-influenza_cp",
+  "2612_p30th_cp",
+  "ext-2a3baf56ec",
+  "ext-e9bd3ffe00"
+ ],
+ "yoshinoya": [
+  "ext-178a4d1a2b",
+  "ext-bb3f7f1864",
+  "ext-d2ab28fc32",
+  "nenmatsu-kanshasai_202612",
+  "yoshinoyapreca_202611"
+ ],
+ "tullys": [
+  "2026-10-1118get-line",
+  "2026-11-1119500offget-holiday",
+  "2026-11-121-2",
+  "2026-12-122line-gift1-get1"
+ ],
+ "dennys": [
+  "kids50"
+ ],
+ "cocos": [
+  "2026-1104-120115",
+  "2026-1112-122028",
+  "2026-1120-123001",
+  "2026-1201-124648"
+ ],
+ "joyfull": [
+  "120"
+ ],
+ "skylark": [
+  "grp-3c70ec9127",
+  "skpoint-rsto_autumn261001-dai2"
+ ],
+ "kura": [
+  "pr-009015",
+  "pr-009016",
+  "pr-009089",
+  "pr-009220",
+  "pr-009225"
+ ]
+}

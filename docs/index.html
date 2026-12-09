@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キャンペーンポチ｜チェーンの開催中キャンペーンを、いつまでか期間つきで記録</title>
+<meta name="description" content="チェーンの値引き・クーポン・ポイント・抽選・プレゼント・福袋などのキャンペーンを毎日記録し、開催中のものを「いつまで」か期間つきでまとめて見られるサイト。">
+<link rel="canonical" href="https://campaign.netaful.jp/">
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2195959398357532" crossorigin="anonymous"></script>
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="キャンペーンポチ｜チェーンの開催中キャンペーンを、いつまでか期間つきで記録">
+<meta property="og:description" content="チェーンの値引き・クーポン・ポイント・抽選・プレゼント・福袋などのキャンペーンを毎日記録し、開催中のものを「いつまで」か期間つきでまとめて見られるサイト。">
+<meta property="og:url" content="https://campaign.netaful.jp/">
+<meta property="og:site_name" content="キャンペーンポチ">
+<meta property="og:locale" content="ja_JP">
+
+<style>
+:root {
+  --bg: #faf7f4; --card: #ffffff; --text: #1f1a17; --muted: #6f655f;
+  --accent: #5E35B1; --line: #e7dfd8;
+  --seven: #2E7D32;
+  --familymart: #0277BD;
+  --yoshinoya: #B85C00;
+  --tullys: #8D6E63;
+  --dennys: #7F6000;
+  --cocos: #AD1457;
+  --joyfull: #B71C1C;
+  --skylark: #37474F;
+  --kura: #00796B;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #17130f; --card: #221c17; --text: #efe8e2; --muted: #a79d95;
+    --line: #38302a; --accent: #B39DDB;
+    --seven: #81C784;
+    --familymart: #4FC3F7;
+    --yoshinoya: #FFA726;
+    --tullys: #D7A98B;
+    --dennys: #FFEE58;
+    --cocos: #F48FB1;
+    --joyfull: #FF5252;
+    --skylark: #B0BEC5;
+    --kura: #4DB6AC; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text);
+  font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.6; }
+a { color: inherit; }
+header { padding: 24px 16px 12px; max-width: 980px; margin: 0 auto; }
+header h1 a { text-decoration: none; font-size: 22px;
+  display: inline-flex; align-items: center; gap: 8px; }
+/* ロゴは文字とほぼ同じ高さに揃える(96px画像を縮小して表示。姉妹サイトと同じ) */
+header h1 img { width: 44px; height: 44px; }
+/* トップ以外ではサイト名をh1にしない(ページごとのh1は1つ)。見た目はh1のときと同じにする */
+header .site-title { font-size: 2em; font-weight: 700; }
+header .site-title a { text-decoration: none; font-size: 22px;
+  display: inline-flex; align-items: center; gap: 8px; }
+header .site-title img { width: 44px; height: 44px; }
+header p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+nav.crumbs { font-size: 12px; color: var(--muted); margin-top: 8px; }
+nav.crumbs a { text-decoration: none; color: var(--accent); }
+.sites { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.sites .lbl { font-size: 12px; color: var(--muted); }
+.sites a { font-size: 12px; padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); text-decoration: none; }
+main { max-width: 980px; margin: 0 auto; padding: 8px 16px 48px; }
+h2, h1.pt { font-size: 18px; padding-left: 10px; border-left: 4px solid var(--accent); margin: 24px 0 12px; }
+.sort-bar { display: flex; gap: 8px; margin: 8px 0 16px; flex-wrap: wrap; align-items: center; }
+.sort-bar select, .sort-bar input { font-size: 13px; padding: 5px 8px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--card); color: var(--text); font-family: inherit; }
+.chain-group h3 { font-size: 15px; margin: 18px 0 8px; padding-left: 8px; border-left: 4px solid var(--line); }
+.regular-menu { margin-top: 28px; }
+.regular-menu h2 { font-size: 17px; margin: 0 0 6px; }
+.regular-menu .lead { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+.regular-menu h3 { font-size: 15px; margin: 18px 0 8px; padding-left: 8px; border-left: 4px solid var(--line); }
+.grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.item { display: block; background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; padding: 12px; text-decoration: none; }
+.item:hover { border-color: var(--accent); }
+.item .badge { display: inline-block; font-size: 10px; font-weight: 700; color: #fff;
+  border-radius: 4px; padding: 1px 6px; margin-bottom: 6px; }
+.item .st { display: inline-block; font-size: 10px; border-radius: 4px; padding: 0 6px; margin-left: 6px;
+  border: 1px solid var(--line); color: var(--muted); }
+.item .st-on { color: var(--accent); border-color: var(--accent); }
+.item[data-state="ended"] { opacity: .82; }
+.item .t { font-size: 14px; font-weight: 600; display: -webkit-box;
+  -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+.item .price { margin-top: 6px; font-size: 13px; }
+.item .meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.monthlist { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.monthlist a { text-decoration: none; padding: 10px 14px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+.monthlist a:hover { border-color: var(--accent); }
+.monthlist .n { color: var(--muted); font-size: 12px; margin-left: 8px; }
+.chainlist { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.chainlist a { text-decoration: none; padding: 8px 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); font-size: 13px; }
+.detail { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px; margin-top: 12px; }
+.detail h1 { font-size: 20px; margin-bottom: 8px; }
+.chain-badge { display: inline-block; font-size: 11px; font-weight: 700; color: #fff;
+  border-radius: 4px; padding: 2px 8px; }
+.detail .price { font-size: 18px; font-weight: 700; margin: 8px 0; }
+.detail .price small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.detail table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+.detail table th, .detail table td { border-bottom: 1px solid var(--line); text-align: left;
+  padding: 6px 4px; }
+.detail table th { color: var(--muted); font-weight: 500; width: 40%; }
+.detail .tablewrap { overflow-x: auto; }
+.detail table.multi th, .detail table.multi td { width: auto; text-align: right; white-space: nowrap; }
+.detail table.multi th:first-child { text-align: left; }
+.detail table.pv { max-width: 320px; }
+.detail table.facts { max-width: 420px; margin-bottom: 4px; }
+.detail h3 { margin-top: 16px; font-size: 14px; }
+/* 商品ページの節見出しはh2。以前のh3と同じ見た目にする */
+.detail h2 { margin: 16px 0 0; font-size: 14px; padding: 0; border: 0; }
+.detail h1 .sub { font-size: 13px; font-weight: 500; color: var(--muted); }
+.detail ul.rel { list-style: none; margin-top: 6px; font-size: 13px; }
+.detail ul.rel li { border-bottom: 1px solid var(--line); padding: 6px 4px; }
+.detail ul.rel a { color: var(--accent); text-decoration: none; }
+.detail ul.rel .m { color: var(--muted); font-size: 12px; margin-left: 8px; }
+.detail details { margin-top: 10px; font-size: 13px; }
+.detail details summary { cursor: pointer; color: var(--accent); }
+.detail blockquote { border-left: 3px solid var(--accent); margin: 12px 0; padding: 8px 14px;
+  color: var(--text); background: var(--bg); border-radius: 4px; font-size: 14px; }
+.detail .source { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.detail .warn { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.detail .note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.tags span { font-size: 11px; border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+.searchbox { margin: 16px 0; }
+.searchbox input { width: 100%; font-size: 14px; padding: 10px 12px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--card); color: var(--text); font-family: inherit; }
+footer { max-width: 980px; margin: 0 auto; padding: 16px; color: var(--muted); font-size: 12px;
+  border-top: 1px solid var(--line); }
+.about { max-width: 980px; margin: 40px auto 0; padding: 20px 16px 0; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 13px; line-height: 1.9; }
+.about h2 { font-size: 14px; border-left-width: 3px; margin-bottom: 8px; color: var(--text); }
+.about p { margin-top: 8px; }
+.about a { color: var(--accent); }
+.empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
+.item .review-badge { display: inline-block; margin-top: 4px; font-size: 10px; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; }
+.review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px; margin-top: 8px; }
+.review-card { display: block; background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; }
+.review-card:hover { border-color: var(--accent); }
+.review-card img { width: 100%; height: 110px; object-fit: cover; display: block; background: var(--line); }
+.review-card .rc-body { padding: 8px 10px; }
+.review-card .rc-t { font-size: 12.5px; font-weight: 600; display: -webkit-box;
+  -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
+.review-card .rc-date { color: var(--muted); font-size: 11px; margin-top: 4px; }
+.detail .review-grid { margin-top: 4px; }
+@media (max-width: 480px) {
+  .review-grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* 手動のAdSense広告枠(Auto adsは使わない)。設定が空の間は何も出力しない。
+   width:100%指定必須: グリッドやflexの中で幅が0に潰れるとAdSenseが配信に失敗する。
+   overflow:hiddenは付けない。未充填だけ畳む */
+.ad-slot { width: 100%; max-width: 960px; margin: 16px auto; background: var(--card);
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-align: center; }
+.ad-slot:has(ins[data-ad-status="unfilled"]) { display: none; }
+/* カード一覧(.grid)の中に差し込まれる枠は、カード1枚ぶんのマス(列幅)を使う */
+.grid > .ad-slot { max-width: none; margin: 0; }
+/* 2026-11-18 カードのカテゴリアイコン（ドット絵32px）。元の32マスの倍数で出すと点がそろう */
+.cat-icon { width: 48px; height: 48px; flex-shrink: 0; image-rendering: pixelated; }
+.item:has(> .cat-icon) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: start; }
+.item-body { min-width: 0; }
+.detail h1.with-icon { display: flex; align-items: center; gap: 12px; }
+.detail h1.with-icon .h1-text { min-width: 0; }
+@media (min-width: 700px) {
+  .cat-icon { width: 64px; height: 64px; }
+  .grid:has(.cat-icon) { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+}
+
+.item .cat { display: inline-block; font-size: 10px; border-radius: 4px; padding: 0 6px; margin-left: 6px;
+  border: 1px solid var(--line); color: var(--muted); }
+.item .st-up { color: var(--muted); }
+.item .left { color: var(--accent); font-weight: 700; }
+.item .benefit { margin-top: 6px; font-size: 13px; min-height: 1.4em; }
+.linkrow { margin: 10px 0; font-size: 13px; }
+.linkrow a { color: var(--accent); }
+.detail td a { color: var(--accent); }
+.chain-group[data-chain="seven"] h3 { border-color: var(--seven); }
+.item[data-chain="seven"] .badge { background: var(--seven); }
+.chain-group[data-chain="familymart"] h3 { border-color: var(--familymart); }
+.item[data-chain="familymart"] .badge { background: var(--familymart); }
+.chain-group[data-chain="yoshinoya"] h3 { border-color: var(--yoshinoya); }
+.item[data-chain="yoshinoya"] .badge { background: var(--yoshinoya); }
+.chain-group[data-chain="tullys"] h3 { border-color: var(--tullys); }
+.item[data-chain="tullys"] .badge { background: var(--tullys); }
+.chain-group[data-chain="dennys"] h3 { border-color: var(--dennys); }
+.item[data-chain="dennys"] .badge { background: var(--dennys); }
+.chain-group[data-chain="cocos"] h3 { border-color: var(--cocos); }
+.item[data-chain="cocos"] .badge { background: var(--cocos); }
+.chain-group[data-chain="joyfull"] h3 { border-color: var(--joyfull); }
+.item[data-chain="joyfull"] .badge { background: var(--joyfull); }
+.chain-group[data-chain="skylark"] h3 { border-color: var(--skylark); }
+.item[data-chain="skylark"] .badge { background: var(--skylark); }
+.chain-group[data-chain="kura"] h3 { border-color: var(--kura); }
+.item[data-chain="kura"] .badge { background: var(--kura); }
+@media (prefers-color-scheme: dark) { .item .badge, .chain-badge { color: #17130f; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "キャンペーンポチ", "alternateName": ["Campaign Pochi"], "url": "https://campaign.netaful.jp/"}</script>
+</head>
+<body>
+<header>
+<h1><a data-google-vignette="false" href="/">キャンペーンポチ</a></h1>
+<p>チェーンの値引き・クーポン・ポイント・抽選・プレゼント・福袋などのキャンペーンを毎日記録し、開催中のものを「いつまで」か期間つきでまとめて見られるサイト。 ｜ 最終更新: 2026年12月09日 11:04</p>
+</header>
+<div class="ad-slot">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-2195959398357532"
+     data-ad-slot="1215675017"
+     data-ad-format="rectangle"
+     data-full-width-responsive="true"></ins>
+</div>
+<main>
+<div class="chainlist">
+<a data-google-vignette="false" href="/chains/seven/">セブン-イレブン</a>
+<a data-google-vignette="false" href="/chains/familymart/">ファミリーマート</a>
+<a data-google-vignette="false" href="/chains/yoshinoya/">吉野家</a>
+<a data-google-vignette="false" href="/chains/tullys/">タリーズ</a>
+<a data-google-vignette="false" href="/chains/dennys/">デニーズ</a>
+<a data-google-vignette="false" href="/chains/cocos/">ココス</a>
+<a data-google-vignette="false" href="/chains/joyfull/">ジョイフル</a>
+<a data-google-vignette="false" href="/chains/skylark/">すかいらーく</a>
+<a data-google-vignette="false" href="/chains/kura/">くら寿司</a>
+</div>
+<div class="chainlist">
+<a data-google-vignette="false" href="/categories/discount/">値引き</a>
+<a data-google-vignette="false" href="/categories/coupon/">クーポン</a>
+<a data-google-vignette="false" href="/categories/point/">ポイント</a>
+<a data-google-vignette="false" href="/categories/present/">抽選・プレゼント</a>
+<a data-google-vignette="false" href="/categories/fukubukuro/">福袋</a>
+<a data-google-vignette="false" href="/categories/other/">その他</a>
+</div>
+<div class="chainlist">
+<a data-google-vignette="false" href="/ending-soon/">まもなく終了（5件）</a>
+<a data-google-vignette="false" href="/upcoming/">近日開始（3件）</a>
+<a data-google-vignette="false" href="/ended/">終了したキャンペーン（2件）</a>
+</div>
+<h2>キャンペーンを検索</h2>
+<div class="searchbox"><input id="search-input" type="search"
+placeholder="キャンペーン名・チェーン名で検索（例: クーポン、ポイント、吉野家）"></div>
+<div class="grid" id="search-results"></div>
+
+<script>
+(function () {
+  var box = document.getElementById('search-input');
+  var results = document.getElementById('search-results');
+  if (!box || !results) return;
+  var index = null;
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function safeUrl(u) {
+    u = String(u == null ? '' : u);
+    return (/^(https?:\/\/|\/)/.test(u) && u.indexOf('//') !== 0) ? u : '#';
+  }
+  box.addEventListener('input', function () {
+    var q = box.value.trim();
+    if (!q) { results.innerHTML = ''; return; }
+    function render() {
+      var lower = q.toLowerCase();
+      var hits = index.filter(function (it) {
+        return (it.n + ' ' + it.cn + ' ' + (it.b || '')).toLowerCase().indexOf(lower) !== -1;
+      }).slice(0, 50);
+      results.innerHTML = hits.map(function (it) {
+        return '<a data-google-vignette="false" class="item" data-chain="' + esc(it.c) + '" href="' + esc(safeUrl(it.u)) + '">' +
+          '<div class="badge">' + esc(it.cn) + '</div><div class="t">' + esc(it.n) +
+          '</div><div class="benefit">' + esc(it.b || '') + '</div><div class="meta">' + esc(it.d || '') + (it.s === 'ended' ? '　終了' : '') + '</div></a>';
+      }).join('');
+    }
+    if (index) { render(); return; }
+    fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (data) {
+      index = data; render();
+    });
+  });
+})();
+</script>
+
+<h2>まもなく終了（3日以内） (5件)</h2>
+<div class="grid">
+<a data-google-vignette="false" class="item" href="/campaigns/kura-pr-009089.html" data-chain="kura" data-state="active">
+  <div class="badge">くら寿司</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">「新物うにととろ」フェア連動 QRクーポン</div>
+  <div class="benefit">対象商品が一皿無料</div>
+  <div class="meta">11月27日〜12月9日・<span class="left">本日まで</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-tt2611.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">対象のグミを一度に3個買うと、TOMORROW X TOGETHERオリジナルステッカーを1枚プレゼント！</div>
+  <div class="benefit"></div>
+  <div class="meta">11月26日〜12月9日・<span class="left">本日まで</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-mcc2611.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">対象のダースを一度に3個買うとモンチッチ オリジナルぷっくりシールを1枚プレゼント！</div>
+  <div class="benefit"></div>
+  <div class="meta">11月26日〜12月9日・<span class="left">本日まで</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-fr_ck2612.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">抽選で50名様に「光る！ちいかわ まんまる中華まんライト」が当たる！キャンペーン</div>
+  <div class="benefit">50名様に当たる</div>
+  <div class="meta">12月3日〜12月9日・<span class="left">本日まで</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-chkn2612.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">値引き</span>
+  <div class="t">対象のチキンを一度に2個買うと50円引き！</div>
+  <div class="benefit">50円引き</div>
+  <div class="meta">12月4日〜12月10日・<span class="left">あと1日</span></div>
+</a>
+</div>
+<h2>新着のキャンペーン (6件)</h2>
+<div class="grid">
+<a data-google-vignette="false" class="item" href="/campaigns/cocos-2026-1104-120115.html" data-chain="cocos" data-state="active">
+  <div class="badge">ココス</div><span class="st st-on">開催中</span><span class="cat">値引き</span>
+  <div class="t">～ココスのクリスマス2026～テイクアウト限定のお得な商品が多数登場！セットは最大415円お得に！ネット注文でさらに10％オフ！</div>
+  <div class="benefit">最大415円・10%オフ</div>
+  <div class="meta">11月4日〜12月25日</div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2611_famipay-stamp_kusuriyanohitorigoto_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">ポイント</span>
+  <div class="t">薬屋のひとりごとスタンプ</div>
+  <div class="benefit"></div>
+  <div class="meta">11月24日〜12月14日</div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2611_kusuriyanohitorigoto_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">薬屋のひとりごと ファミマで謎を解き明かせ キャンペーン</div>
+  <div class="benefit"></div>
+  <div class="meta">11月24日〜12月14日</div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/tullys-2026-11-121-2.html" data-chain="tullys" data-state="active">
+  <div class="badge">タリーズ</div><span class="st st-on">開催中</span><span class="cat">ポイント</span>
+  <div class="t">楽天ポイントカード ポイント2倍キャンペーン！</div>
+  <div class="benefit">ポイント2倍</div>
+  <div class="meta">12月1日〜12月31日</div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/yoshinoya-ext-d2ab28fc32.html" data-chain="yoshinoya" data-state="active">
+  <div class="badge">吉野家</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">楽天ペイアプリで早速ゲット！吉野家で使えるおトクなクーポン配信中</div>
+  <div class="benefit"></div>
+  <div class="meta">11月2日〜12月25日</div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/tullys-2026-11-1119500offget-holiday.html" data-chain="tullys" data-state="active">
+  <div class="badge">タリーズ</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">条件達成で500円OFFクーポンをGET！ モバイルオーダー限定 HOLIDAYチャレンジキャンペーン</div>
+  <div class="benefit">500円OFF</div>
+  <div class="meta">11月19日〜12月25日</div>
+</a>
+</div>
+<h2>開催中のキャンペーン（終了が近い順） (52件)</h2>
+<div class="grid">
+<a data-google-vignette="false" class="item" href="/campaigns/kura-pr-009089.html" data-chain="kura" data-state="active">
+  <div class="badge">くら寿司</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">「新物うにととろ」フェア連動 QRクーポン</div>
+  <div class="benefit">対象商品が一皿無料</div>
+  <div class="meta">11月27日〜12月9日・<span class="left">本日まで</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-tt2611.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">対象のグミを一度に3個買うと、TOMORROW X TOGETHERオリジナルステッカーを1枚プレゼント！</div>
+  <div class="benefit"></div>
+  <div class="meta">11月26日〜12月9日・<span class="left">本日まで</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-mcc2611.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">対象のダースを一度に3個買うとモンチッチ オリジナルぷっくりシールを1枚プレゼント！</div>
+  <div class="benefit"></div>
+  <div class="meta">11月26日〜12月9日・<span class="left">本日まで</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-fr_ck2612.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">抽選で50名様に「光る！ちいかわ まんまる中華まんライト」が当たる！キャンペーン</div>
+  <div class="benefit">50名様に当たる</div>
+  <div class="meta">12月3日〜12月9日・<span class="left">本日まで</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-chkn2612.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">値引き</span>
+  <div class="t">対象のチキンを一度に2個買うと50円引き！</div>
+  <div class="benefit">50円引き</div>
+  <div class="meta">12月4日〜12月10日・<span class="left">あと1日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/cocos-2026-1201-124648.html" data-chain="cocos" data-state="active">
+  <div class="badge">ココス</div><span class="st st-on">開催中</span><span class="cat">値引き</span>
+  <div class="t">Uber Eatas実施店舗で対象商品30％OFFキャンペーン実施中！</div>
+  <div class="benefit">30%OFF</div>
+  <div class="meta">12月1日〜12月14日・<span class="left">あと5日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-ext-e9bd3ffe00.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">【ファミリーマート限定】『ドラクエモンスターズ4枯れ木の国のビアンカ・フローラ』を購入し専用サイトで応募すると、抽選で40名様にドラゴンクエスト メタリックモンスターズギャラリーの「スライムたち3種セット」が当たる！</div>
+  <div class="benefit">40名様に当たる</div>
+  <div class="meta">11月24日〜12月14日・<span class="left">あと5日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-kigd2612.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">キリン グッドエールを一度に2本買うと、オリジナルステッカー1枚プレゼント！</div>
+  <div class="benefit"></div>
+  <div class="meta">12月1日〜12月14日・<span class="left">あと5日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2612_colahotsnack_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">値引き</span>
+  <div class="t">対象のコカ・コーラいずれか1本と対象のチキンいずれか1個をセットで買うと合計価格（税込）から100円引き</div>
+  <div class="benefit">100円引き</div>
+  <div class="meta">12月1日〜12月14日・<span class="left">あと5日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2611_famipay-mustbuy_hot-drink_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">対象のホット飲料購入で、次回使える割引クーポンもらえる</div>
+  <div class="benefit"></div>
+  <div class="meta">10月20日〜12月14日・<span class="left">あと5日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2611_kusuriyanohitorigoto_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">薬屋のひとりごと ファミマで謎を解き明かせ キャンペーン</div>
+  <div class="benefit"></div>
+  <div class="meta">11月24日〜12月14日・<span class="left">あと5日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2611_famipay-stamp_kusuriyanohitorigoto_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">ポイント</span>
+  <div class="t">薬屋のひとりごとスタンプ</div>
+  <div class="benefit"></div>
+  <div class="meta">11月24日〜12月14日・<span class="left">あと5日</span></div>
+</a>
+<div class="ad-slot">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-2195959398357532"
+     data-ad-slot="1215675017"
+     data-ad-format="rectangle"
+     data-full-width-responsive="true"></ins>
+</div>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-sauna2611.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">九州ジモサウナデーキャンペーン</div>
+  <div class="benefit"></div>
+  <div class="meta">11月26日〜12月15日・<span class="left">あと6日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/skylark-skpoint-rsto_autumn261001-dai2.html" data-chain="skylark" data-state="active">
+  <div class="badge">すかいらーく</div><span class="st st-on">開催中</span><span class="cat">ポイント</span>
+  <div class="t">宅配サイト・テイクアウト限定！すかいらーくポイント大収穫祭キャンペーン 第2弾!</div>
+  <div class="benefit"></div>
+  <div class="meta">12月16日まで・<span class="left">あと7日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-sntt_sweets2612.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">値引き</span>
+  <div class="t">【島根県・鳥取県限定】【週末限定】対象のスイーツを2個買うと50円引き</div>
+  <div class="benefit">50円引き</div>
+  <div class="meta">12月4日〜12月20日・<span class="left">あと11日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-krlbr2611.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">お酒を買うと対象のサッポロ 黒ラベル缶50円引きレシートクーポンが当たる！</div>
+  <div class="benefit">50円引き</div>
+  <div class="meta">11月30日〜12月20日・<span class="left">あと11日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2612_p30th_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">『ペルソナ』シリーズ30周年キャンペーン</div>
+  <div class="benefit"></div>
+  <div class="meta">12月8日〜12月21日・<span class="left">あと12日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-app_kmc2611.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">【アプリ限定】伊藤園 黒豆茶を1本買うたびに50円引きクーポンが届く！</div>
+  <div class="benefit">50円引き</div>
+  <div class="meta">11月24日〜12月21日・<span class="left">あと12日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/skylark-grp-3c70ec9127.html" data-chain="skylark" data-state="active">
+  <div class="badge">すかいらーく</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">すかいらーくグループ 年末大感謝半額クーポン祭り</div>
+  <div class="benefit">14ブランドの対象97品が半額</div>
+  <div class="meta">12月3日〜12月21日・<span class="left">あと12日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2612_beerfamikara_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">対象のキリンビールいずれか2本同時に買うごとにファミから1個もらえる！</div>
+  <div class="benefit"></div>
+  <div class="meta">12月8日〜12月21日・<span class="left">あと12日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-app_kirin2611.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">【アプリ限定】お酒を買うと対象のビール50円引きクーポン当たる！</div>
+  <div class="benefit">50円引き</div>
+  <div class="meta">11月4日〜12月22日・<span class="left">あと13日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2611_famipay-stamp_befirst_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">ポイント</span>
+  <div class="t">BE:FIRSTスタンプ</div>
+  <div class="benefit"></div>
+  <div class="meta">11月24日〜12月25日・<span class="left">あと16日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/tullys-2026-10-1118get-line.html" data-chain="tullys" data-state="active">
+  <div class="badge">タリーズ</div><span class="st st-on">開催中</span><span class="cat">ポイント</span>
+  <div class="t">スタンプを集めて特典をGETしよう！ ホリデーLINEスタンプカード</div>
+  <div class="benefit"></div>
+  <div class="meta">11月18日〜12月25日・<span class="left">あと16日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/tullys-2026-12-122line-gift1-get1.html" data-chain="tullys" data-state="active">
+  <div class="badge">タリーズ</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">今だけお得！LINE ギフト限定『Gift1 Get1 キャンペーン』！</div>
+  <div class="benefit"></div>
+  <div class="meta">12月2日〜12月25日・<span class="left">あと16日</span></div>
+</a>
+<div class="ad-slot">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-2195959398357532"
+     data-ad-slot="1215675017"
+     data-ad-format="rectangle"
+     data-full-width-responsive="true"></ins>
+</div>
+<a data-google-vignette="false" class="item" href="/campaigns/tullys-2026-11-1119500offget-holiday.html" data-chain="tullys" data-state="active">
+  <div class="badge">タリーズ</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">条件達成で500円OFFクーポンをGET！ モバイルオーダー限定 HOLIDAYチャレンジキャンペーン</div>
+  <div class="benefit">500円OFF</div>
+  <div class="meta">11月19日〜12月25日・<span class="left">あと16日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/yoshinoya-ext-d2ab28fc32.html" data-chain="yoshinoya" data-state="active">
+  <div class="badge">吉野家</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">楽天ペイアプリで早速ゲット！吉野家で使えるおトクなクーポン配信中</div>
+  <div class="benefit"></div>
+  <div class="meta">11月2日〜12月25日・<span class="left">あと16日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/cocos-2026-1104-120115.html" data-chain="cocos" data-state="active">
+  <div class="badge">ココス</div><span class="st st-on">開催中</span><span class="cat">値引き</span>
+  <div class="t">～ココスのクリスマス2026～テイクアウト限定のお得な商品が多数登場！セットは最大415円お得に！ネット注文でさらに10％オフ！</div>
+  <div class="benefit">最大415円・10%オフ</div>
+  <div class="meta">11月4日〜12月25日・<span class="left">あと16日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2612_famipay-influenza_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">【ファミマのアプリ ファミペイ限定】PLUSカルピス睡眠・腸活ケア回数券</div>
+  <div class="benefit"></div>
+  <div class="meta">12月1日〜12月28日・<span class="left">あと19日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/yoshinoya-nenmatsu-kanshasai_202612.html" data-chain="yoshinoya" data-state="active">
+  <div class="badge">吉野家</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">公式アプリ限定！「年末感謝祭週替わり」クーポン配信！</div>
+  <div class="benefit"></div>
+  <div class="meta">12月1日〜12月28日・<span class="left">あと19日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/yoshinoya-ext-bb3f7f1864.html" data-chain="yoshinoya" data-state="active">
+  <div class="badge">吉野家</div><span class="st st-on">開催中</span><span class="cat">ポイント</span>
+  <div class="t">LYPプレミアム会員ならPayPayポイント最大5%戻ってくる</div>
+  <div class="benefit">最大5%戻ってくる</div>
+  <div class="meta">12月1日〜12月31日・<span class="left">あと22日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2022_famipay-yokoku.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">ファミマのアプリを提示してお買い物すると無料引換クーポンが抽選でもらえる！</div>
+  <div class="benefit"></div>
+  <div class="meta">12月1日〜12月31日・<span class="left">あと22日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/tullys-2026-11-121-2.html" data-chain="tullys" data-state="active">
+  <div class="badge">タリーズ</div><span class="st st-on">開催中</span><span class="cat">ポイント</span>
+  <div class="t">楽天ポイントカード ポイント2倍キャンペーン！</div>
+  <div class="benefit">ポイント2倍</div>
+  <div class="meta">12月1日〜12月31日・<span class="left">あと22日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-ext-2a3baf56ec.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">対象商品をご購入し、応募＆抽選で100名様に「VISA eギフト（コード）」1万円分プレゼント！</div>
+  <div class="benefit">100名様にプレゼント</div>
+  <div class="meta">12月1日〜2027年1月4日・<span class="left">あと26日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-app_lottery2612.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">【アプリ限定】毎日挑戦！スロット抽選</div>
+  <div class="benefit"></div>
+  <div class="meta">12月1日〜2027年1月10日・<span class="left">あと32日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2607_takarazuka_ticket_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">抽選で東京宝塚劇場ペアチケットが当たる！キャンペーン</div>
+  <div class="benefit"></div>
+  <div class="meta">7月28日〜2027年1月11日・<span class="left">あと33日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-app_suntory2612.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">【アプリ限定】お酒を買うと対象のお酒半額クーポン当たる！</div>
+  <div class="benefit">半額</div>
+  <div class="meta">12月9日〜2027年1月13日・<span class="left">あと35日</span></div>
+</a>
+<div class="ad-slot">
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-2195959398357532"
+     data-ad-slot="1215675017"
+     data-ad-format="rectangle"
+     data-full-width-responsive="true"></ins>
+</div>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-app_asahi2612.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">【アプリ限定】お酒を買うと対象のアサヒビール50円引きクーポン当たる！</div>
+  <div class="benefit">50円引き</div>
+  <div class="meta">12月9日〜2027年1月13日・<span class="left">あと35日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2611_newyearcard_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">ポイント</span>
+  <div class="t">45周年大感謝祭！大人のためのお年玉！？ 「自分にファミマポイント」キャンペーン</div>
+  <div class="benefit"></div>
+  <div class="meta">11月24日〜2027年1月17日・<span class="left">あと39日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-app_campaign.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">ポイント</span>
+  <div class="t">【アプリ限定】買うほどランクアップチャレンジ</div>
+  <div class="benefit"></div>
+  <div class="meta">12月1日〜2027年1月31日・<span class="left">あと53日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/yoshinoya-ext-178a4d1a2b.html" data-chain="yoshinoya" data-state="active">
+  <div class="badge">吉野家</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">冷凍商品2品の購入レシートで205名様にオリジナルグッズが当たる！</div>
+  <div class="benefit">205名様に当たる</div>
+  <div class="meta">12月1日〜2027年1月31日・<span class="left">あと53日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-hotdrink2610.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">対象のホットドリンクを1本買うと、次回使える50円引きクーポンをプレゼント！</div>
+  <div class="benefit">50円引き</div>
+  <div class="meta">10月19日〜2027年2月21日・<span class="left">あと74日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2609_famipay-stamp_cw-47socks.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">ポイント</span>
+  <div class="t">47都道府県別ラインソックススタンプ</div>
+  <div class="benefit"></div>
+  <div class="meta">9月4日〜2027年2月26日・<span class="left">あと79日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/yoshinoya-yoshinoyapreca_202611.html" data-chain="yoshinoya" data-state="active">
+  <div class="badge">吉野家</div><span class="st st-on">開催中</span><span class="cat">ポイント</span>
+  <div class="t">「吉野家プリカ」ボーナスチャージが通常2％から10％に増額！</div>
+  <div class="benefit">2%から10%に増額</div>
+  <div class="meta">11月26日〜2027年2月26日・<span class="left">あと79日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2612_famipay-friend_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">お友達紹介で1人につき必ず100円相当もらえる</div>
+  <div class="benefit">100円相当</div>
+  <div class="meta">12月1日〜2027年2月28日・<span class="left">あと81日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/familymart-2503_famipay-welcome_cp.html" data-chain="familymart" data-state="active">
+  <div class="badge">ファミリーマート</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">ファミペイ新規会員登録で無料クーポンプレゼント！</div>
+  <div class="benefit"></div>
+  <div class="meta">3月3日〜2027年2月28日・<span class="left">あと81日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/joyfull-120.html" data-chain="joyfull" data-state="active">
+  <div class="badge">ジョイフル</div><span class="st st-on">開催中</span><span class="cat">ポイント</span>
+  <div class="t">【ジョイフル公式アプリ】スタンプラリーキャンペーン開催！</div>
+  <div class="benefit"></div>
+  <div class="meta">11月24日〜2027年3月30日・<span class="left">あと111日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/kura-pr-009015.html" data-chain="kura" data-state="active">
+  <div class="badge">くら寿司</div><span class="st st-on">開催中</span><span class="cat">抽選・プレゼント</span>
+  <div class="t">くら寿司×よしもと漫才劇場コラボキャンペーン</div>
+  <div class="benefit"></div>
+  <div class="meta">11月13日〜2027年9月30日・<span class="left">あと295日</span></div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/dennys-kids50.html" data-chain="dennys" data-state="active">
+  <div class="badge">デニーズ</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">おこさまメニュー50円</div>
+  <div class="benefit">50円</div>
+  <div class="meta">期間の公式発表なし</div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-app_mlcp.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">【アプリ限定】ためたセブンマイルを使って先着でおトクに無料クーポンと交換！</div>
+  <div class="benefit"></div>
+  <div class="meta">12月1日から</div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-app_ktb.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">【アプリ限定】対象商品を買うたびに値引きクーポンが届く！</div>
+  <div class="benefit"></div>
+  <div class="meta">11月26日から</div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/cocos-2026-1120-123001.html" data-chain="cocos" data-state="active">
+  <div class="badge">ココス</div><span class="st st-on">開催中</span><span class="cat">福袋</span>
+  <div class="t">ココロはずむ！りんごをモチーフにした可愛らしいグッズが登場！「ココス 冬の福袋2027」本日より予約販売開始！</div>
+  <div class="benefit"></div>
+  <div class="meta">11月20日から</div>
+</a>
+<a data-google-vignette="false" class="item" href="/campaigns/seven-okwr.html" data-chain="seven" data-state="active">
+  <div class="badge">セブン-イレブン</div><span class="st st-on">開催中</span><span class="cat">クーポン</span>
+  <div class="t">使っても”また”もらえる！おかわりクーポン！</div>
+  <div class="benefit"></div>
+  <div class="meta">11月19日から</div>
+</a>
+</div>
+<section class="about"><h2>キャンペーンポチについて</h2>
+<p>セブン-イレブン・ファミリーマート・吉野家・タリーズ・デニーズ・ココス・ジョイフル・すかいらーく・くら寿司の9チェーンの公式サイトを1日1回チェックして、値引き・クーポン・ポイント・抽選・プレゼント・福袋といったキャンペーンを、期間つきで記録しています。公式サイトはキャンペーンが終わるとページを消してしまうことが多いので、いつからいつまで開催されていたかを、あとから確認できるように残しています。</p>
+<p>期間限定の「商品」やフェアそのものは、各ポチサイトと新発売ポチが記録しているので、ここでは扱いません。記録するのは名前・期間・特典の要点・公式ページへのリンクだけで、条件の細部や応募方法は公式ページでご確認ください。</p>
+</section>
+</main>
+<footer>
+掲載の期間・内容は取得した時点のものです。対象店舗・条件・終了日は変更されることがあります。最新の状況は各社公式サイトでご確認ください。
+当サイトはセブン-イレブン・ファミリーマート・吉野家・タリーズ・デニーズ・ココス・ジョイフル・すかいらーく・くら寿司各社とは関係のない非公式サイトです。
+当サイトはGoogle AdSenseを掲載しています。Cookieを使うことがあります。
+｜ <a data-google-vignette="false" href="/ending-soon/">まもなく終了</a> ｜ <a data-google-vignette="false" href="/upcoming/">近日開始</a> ｜ <a data-google-vignette="false" href="/ended/">終了したキャンペーン</a>
+<nav class="sites"><span class="lbl">関連サイト</span>
+<a data-google-vignette="false" href="https://book.netaful.jp/">電書ポチ<span class="lbl"> Kindle本セール</span></a>
+<a data-google-vignette="false" href="https://kaden.netaful.jp/">家電ポチ<span class="lbl"> ガジェット・家電セール</span></a>
+<a data-google-vignette="false" href="https://apple.netaful.jp/">林檎ポチ<span class="lbl"> Apple整備済製品</span></a>
+<a data-google-vignette="false" href="https://manga.netaful.jp/">漫画ポチ<span class="lbl"> Webマンガ横断検索</span></a>
+<a data-google-vignette="false" href="https://shinkan.netaful.jp/">マンガ新刊ポチ<span class="lbl"> コミック新刊の発売日をまとめて</span></a>
+<a data-google-vignette="false" href="https://conbini.netaful.jp/">コンビニポチ<span class="lbl"> コンビニ新商品アーカイブ</span></a>
+<a data-google-vignette="false" href="https://fastfood.netaful.jp/">ファストフードポチ<span class="lbl"> ファストフード限定メニュー</span></a>
+<a data-google-vignette="false" href="https://cafe.netaful.jp/">カフェポチ<span class="lbl"> カフェの季節限定メニュー</span></a>
+<a data-google-vignette="false" href="https://sushi.netaful.jp/">回転寿司ポチ<span class="lbl"> 回転寿司の期間限定ネタ</span></a>
+<a data-google-vignette="false" href="https://cupmen.netaful.jp/">カップ麺ポチ<span class="lbl"> カップ麺の新商品</span></a>
+<a data-google-vignette="false" href="https://famires.netaful.jp/">ファミレスポチ<span class="lbl"> ファミレスの期間限定フェア</span></a>
+<a data-google-vignette="false" href="https://hotel.netaful.jp/">ホテルポチ<span class="lbl"> 空室ホテルを安い順に検索</span></a>
+<a data-google-vignette="false" href="https://onsen.netaful.jp/">温泉宿ポチ<span class="lbl"> 温泉地の空室を、すぐ探す</span></a>
+<a data-google-vignette="false" href="https://ritou.netaful.jp/">離島宿ポチ<span class="lbl"> 島の空室を、すぐ探す</span></a>
+<a data-google-vignette="false" href="https://michinoeki.netaful.jp/">道の駅ポチ<span class="lbl"> 道の駅の駐車場と設備</span></a>
+<a data-google-vignette="false" href="https://shinhatsubai.netaful.jp/">新発売ポチ<span class="lbl"> 新商品を発売日でまとめて</span></a>
+<a data-google-vignette="false" href="https://news.netaful.jp/">ニュースポチ<span class="lbl"> ブログの新着をまとめて</span></a>
+</nav>
+<nav class="sites"><span class="lbl">ポチシリーズ一覧：</span>
+<a data-google-vignette="false" href="https://pochi.netaful.jp/">ポチフル</a>
+</nav>
+</footer>
+
+<script>
+function syncAds() {
+  document.querySelectorAll("ins[data-ad-slot]").forEach(function (ins) {
+    if (ins.dataset.pushed) return;
+    if (ins.offsetParent === null) {
+      ins.classList.remove("adsbygoogle");
+      return;
+    }
+    ins.classList.add("adsbygoogle");
+    ins.dataset.pushed = "1";
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  });
+}
+syncAds();
+</script>
+
+</body>
+</html>

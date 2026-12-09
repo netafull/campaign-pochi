@@ -1,0 +1,16 @@
+{
+ "id": "2503_famipay-welcome_cp",
+ "chain": "familymart",
+ "title": "ファミペイ新規会員登録で無料クーポンプレゼント！",
+ "category": "クーポン",
+ "start_date": "2026-03-03",
+ "end_date": "2027-02-28",
+ "benefit": null,
+ "conditions_note": "ファミペイ対象",
+ "official_url": "https://www.family.co.jp/campaign/spot/2503_famipay-welcome_cp.html",
+ "source_url": "https://www.family.co.jp/campaign.html",
+ "first_seen": "2026-12-09",
+ "last_seen": "2026-12-09",
+ "status": "active",
+ "missed_runs": 0
+}

@@ -1,0 +1,16 @@
+{
+ "id": "2612_colahotsnack_cp",
+ "chain": "familymart",
+ "title": "対象のコカ・コーラいずれか1本と対象のチキンいずれか1個をセットで買うと合計価格（税込）から100円引き",
+ "category": "値引き",
+ "start_date": "2026-12-01",
+ "end_date": "2026-12-14",
+ "benefit": "100円引き",
+ "conditions_note": null,
+ "official_url": "https://www.family.co.jp/campaign/spot/2612_colahotsnack_cp.html",
+ "source_url": "https://www.family.co.jp/campaign.html",
+ "first_seen": "2026-12-09",
+ "last_seen": "2026-12-09",
+ "status": "active",
+ "missed_runs": 0
+}

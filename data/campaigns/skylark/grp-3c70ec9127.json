@@ -1,0 +1,32 @@
+{
+ "id": "grp-3c70ec9127",
+ "chain": "skylark",
+ "title": "すかいらーくグループ 年末大感謝半額クーポン祭り",
+ "category": "クーポン",
+ "start_date": "2026-12-03",
+ "end_date": "2026-12-21",
+ "benefit": "14ブランドの対象97品が半額",
+ "conditions_note": "すかいらーくアプリのクーポン。ブランド・メニューにより期間が異なるものあり（しゃぶ葉は第1弾・第2弾、バーミヤンの焼餃子は12月13日まで等）",
+ "official_url": "https://www.skylark.co.jp/campaign2/",
+ "source_url": "https://prtimes.jp/main/html/rd/p/000000768.000017486.html",
+ "brands": [
+  "ガスト",
+  "バーミヤン",
+  "しゃぶ葉",
+  "夢庵",
+  "ジョナサン",
+  "ステーキガスト",
+  "むさしの森珈琲",
+  "から好し",
+  "藍屋",
+  "とんから亭",
+  "chawan",
+  "LaOhana",
+  "グラッチェ",
+  "PERTICA"
+ ],
+ "first_seen": "2026-12-09",
+ "last_seen": "2026-12-09",
+ "status": "active",
+ "missed_runs": 0
+}
