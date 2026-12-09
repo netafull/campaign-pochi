@@ -34,8 +34,8 @@ CHAIN = {
     "base_url": BASE,
     "official_url": LIST_URL,
     "source_label": "デニーズ公式サイト",
-    "color": "#7F6000",
-    "color_dark": "#FFEE58",
+    "color": "#6A1B9A",
+    "color_dark": "#CE93D8",
     "order": 50,
     "max_requests_per_run": 8,  # robots.txt + 一覧1回 + 記録対象で未記録のLP(通常0〜2件)
     "request_interval_seconds": 3,
