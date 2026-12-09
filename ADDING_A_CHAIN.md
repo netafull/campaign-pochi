@@ -74,7 +74,7 @@ def crawl(getter, today):   # today は datetime.date（日本時間）
 - 終了日が無い常設型の施策は `end_date=None` のまま記録する（「公式発表が見当たりません」と表示される）。
 
 ### 色・表示順の割り当て済みの値（新しいチェーンは被らない値を選ぶ）
-コンビニ→ファストフード→カフェ→ファミレス→回転寿司の順に10刻み。色はライト（白文字のバッジ）／ダーク（文字色 #17130f）。サイトのアクセント紫 `#5E35B1`／`#B39DDB` は使わない。
+コンビニ→ファストフード→カフェ→ファミレス→回転寿司の順に10刻み。色はライト（白文字のバッジ）／ダーク（文字色 #17130f）。サイトのアクセント（オリーブ `#7A7015`／`#C0CA33`）に近い色は使わない。デニーズは2026-12-09にアクセント変更に合わせて紫 `#6A1B9A`／`#CE93D8` へ変えた。
 `tests/test_getter.py` の `test_chain_colors_and_orders_are_unique_and_readable` が、重複とコントラスト(4.5以上)を確認する。
 
 | order | slug | color | color_dark |
@@ -83,7 +83,7 @@ def crawl(getter, today):   # today は datetime.date（日本時間）
 | 20 | familymart | `#0277BD` | `#4FC3F7` |
 | 30 | yoshinoya | `#B85C00` | `#FFA726` |
 | 40 | tullys | `#8D6E63` | `#D7A98B` |
-| 50 | dennys | `#7F6000` | `#FFEE58` |
+| 50 | dennys | `#6A1B9A` | `#CE93D8` |
 | 60 | cocos | `#AD1457` | `#F48FB1` |
 | 70 | joyfull | `#B71C1C` | `#FF5252` |
 | 80 | skylark | `#37474F` | `#B0BEC5` |

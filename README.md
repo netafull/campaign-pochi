@@ -7,7 +7,7 @@
 姉妹サイト（ファミレスポチ・カフェポチ ほか）と同じく、pip依存なしのPython標準ライブラリだけ（HTML解析は正規表現）。
 共通エンジン（取得上限と間隔・robots・終了判定・歯止め・list_failed・`_health`・run summary・ntfy通知・静的ページ生成・sitemap・feed.json）は
 ファミレスポチの型で、**チェーンは `scripts/chains/<slug>.py` に1ファイルずつ足すプラグイン方式**（`ADDING_A_CHAIN.md`）。
-サイトのアクセント色は紫 `#5E35B1`（ダークモード `#B39DDB`）。アイコン・OGP画像は未作成（`docs/assets/` に置けば自動で使う）。
+サイトのアクセント色はオリーブ `#7A7015`（ダークモード `#C0CA33`）。アイコンの色は `#827717`（2026-12-09 オーナー選択）で、画像は ~/Documents/Claude/Code/pochi-branding の make_branding.py campaign で作り `docs/assets/` に置く（文字色のコントラストのため、アクセントはアイコンより少し暗い）。
 
 ## 使い方
 

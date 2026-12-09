@@ -330,8 +330,8 @@ EXTRA_CSS = """
 
 
 def build_css() -> str:
-    accent = CONFIG.get("site_accent") or "#5E35B1"
-    accent_dark = CONFIG.get("site_accent_dark") or "#B39DDB"
+    accent = CONFIG.get("site_accent") or "#7A7015"
+    accent_dark = CONFIG.get("site_accent_dark") or "#C0CA33"
     light = "\n".join(f"  --{c['slug']}: {c['color']};" for c in CHAINS)
     dark = "\n".join(f"    --{c['slug']}: {c.get('color_dark') or c['color']};" for c in CHAINS)
     per_chain = "".join(
