@@ -36,8 +36,8 @@ CHAIN = {
     "base_url": BASE,
     "official_url": LIST_URL,
     "source_label": "タリーズコーヒー公式サイト",
-    "color": "#8B1A1A",
-    "color_dark": "#FF8A80",
+    "color": "#8D6E63",
+    "color_dark": "#D7A98B",
     "order": 40,
     "max_requests_per_run": 10,  # robots.txt + 一覧1回 + 未記録の詳細(通常は0〜2件、初回は4件)
     "request_interval_seconds": 3,

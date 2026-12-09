@@ -36,8 +36,8 @@ CHAIN = {
     "base_url": BASE,
     "official_url": LIST_URL,
     "source_label": "ジョイフル公式サイト",
-    "color": "#E65100",
-    "color_dark": "#FFCC80",
+    "color": "#B71C1C",
+    "color_dark": "#FF5252",
     "order": 70,
     "max_requests_per_run": 8,  # robots.txt + 一覧1回 + 期間がタイトルに無い未記録の詳細(通常0〜1件)
     "request_interval_seconds": 3,

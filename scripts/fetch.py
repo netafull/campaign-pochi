@@ -13,7 +13,14 @@ import urllib.request
 
 
 class BlockedError(Exception):
-    """403等、明確にブロックされたと判断できる応答。"""
+    """403等、明確にブロックされたと判断できる応答。
+
+    status は HTTP ステータス(401・403・429)。チャレンジ画面(200で返るもの)は None。
+    """
+
+    def __init__(self, message: str = "", status: int | None = None):
+        super().__init__(message)
+        self.status = status
 
 
 class NotFoundError(Exception):
@@ -53,7 +60,7 @@ def fetch(url: str, user_agent: str, retries: int = 1) -> str:
                 return body.decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
             if e.code in (401, 403, 429):
-                raise BlockedError(f"HTTP {e.code}: {url}") from e
+                raise BlockedError(f"HTTP {e.code}: {url}", status=e.code) from e
             if e.code == 404:
                 raise NotFoundError(f"HTTP 404: {url}") from e
             last_err = e

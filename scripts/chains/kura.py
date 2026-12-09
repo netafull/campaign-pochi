@@ -51,9 +51,9 @@ CHAIN = {
     "base_url": BASE,
     "official_url": BASE + "/topic/",
     "source_label": "くら寿司公式サイト",
-    "color": "#00838F",
-    "color_dark": "#4DD0E1",
-    "order": 70,
+    "color": "#00796B",
+    "color_dark": "#4DB6AC",
+    "order": 90,
     # robots.txt 1 + 一覧 1(1月は2) + 詳細 DETAIL_CAP(12) = 最大15。通常の日は新着と除外済みの数件だけ
     "max_requests_per_run": 16,
     "request_interval_seconds": 3,

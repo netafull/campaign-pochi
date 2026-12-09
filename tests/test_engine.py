@@ -241,6 +241,7 @@ class TestBurst(unittest.TestCase):
             self.assertEqual(rec(s, "fake", "old1")["status"], "active")  # 消えて見えても終了判定しない
             self.assertEqual(rec(s, "fake", "old1")["missed_runs"], 0)
             self.assertEqual(crawl.collect_problems({"fake": st})["list_failed"], [])  # 保留は別の通知
+            m.items = [camp("old0")] + [camp(f"alt{i}") for i in range(5)]  # 前日と違う集合なら保留が続く
             st = run_day(s, m, "2026-12-03")
             self.assertEqual(st["suspected_restructure"]["consecutive_days"], 2)
             # 候補が閾値以下に戻れば自然に再開
@@ -248,6 +249,70 @@ class TestBurst(unittest.TestCase):
             st = run_day(s, m, "2026-12-04")
             self.assertEqual(st["new_campaigns"], 1)
             self.assertNotIn(crawl.BURST_KEY, crawl.load_json(s.pending_path, {})["fake"])
+
+    def _held_day1(self, s, m):
+        m.items = [camp(f"old{i}") for i in range(4)]
+        run_day(s, m, "2026-12-01")
+        m.items = [camp("old0")] + [camp(f"new{i}") for i in range(5)]
+        st = run_day(s, m, "2026-12-02")
+        self.assertEqual(st["new_campaigns"], 0)
+        return st
+
+    def test_same_candidates_on_another_day_are_accepted(self):
+        with TempStore() as s:
+            m = fake_chain()
+            self._held_day1(s, m)
+            st = run_day(s, m, "2026-12-03")  # 別の日に同じ集合 → 本当の入れ替わり
+            self.assertEqual(st["new_campaigns"], 5)
+            self.assertEqual(st["burst_accepted"]["held_since"], "2026-12-02")
+            self.assertNotIn("suspected_restructure", st)
+            self.assertIsNotNone(s.load("fake", "new0"))
+            pend = crawl.load_json(s.pending_path, {})["fake"]
+            self.assertNotIn(crawl.BURST_KEY, pend)
+            self.assertEqual(pend[crawl.BURST_ACCEPTED_KEY][0]["date"], "2026-12-03")
+            # 受け入れた日は一覧が取れた日として扱われ、消えたoldは別の日に2回で終了へ進む
+            self.assertEqual(rec(s, "fake", "old1")["missed_runs"], 1)
+
+    def test_same_day_rerun_does_not_accept(self):
+        with TempStore() as s:
+            m = fake_chain()
+            self._held_day1(s, m)
+            st = run_day(s, m, "2026-12-02")  # 同じ日の再実行
+            self.assertEqual(st["new_campaigns"], 0)
+            self.assertNotIn("burst_accepted", st)
+            self.assertEqual(st["suspected_restructure"]["consecutive_days"], 1)
+            st = run_day(s, m, "2026-12-02")
+            self.assertEqual(st["new_campaigns"], 0)
+            # 翌日になれば、同じ日の再実行で上書きされていない最初の集合と比べて受け入れる
+            st = run_day(s, m, "2026-12-03")
+            self.assertEqual(st["new_campaigns"], 5)
+
+    def test_different_candidates_keep_holding(self):
+        with TempStore() as s:
+            m = fake_chain()
+            self._held_day1(s, m)
+            m.items = [camp("old0")] + [camp(f"other{i}") for i in range(5)]  # 毎日ちがうID: ID生成の不具合を疑う
+            st = run_day(s, m, "2026-12-03")
+            self.assertEqual(st["new_campaigns"], 0)
+            self.assertNotIn("burst_accepted", st)
+            self.assertEqual(st["suspected_restructure"]["consecutive_days"], 2)
+            self.assertIsNone(s.load("fake", "other0"))
+
+    def test_ever_changing_candidates_keep_holding_and_escalate(self):
+        with TempStore() as s:
+            m = fake_chain()
+            self._held_day1(s, m)
+            for i, day in enumerate(("2026-12-03", "2026-12-04", "2026-12-05")):
+                m.items = [camp("old0")] + [camp(f"d{i}x{j}") for j in range(5)]  # 毎日まったく別の集合
+                st = run_day(s, m, day)
+                self.assertEqual(st["new_campaigns"], 0)
+            self.assertEqual(st["suspected_restructure"]["consecutive_days"], 4)
+            self.assertIsNone(s.load("fake", "d2x0"))
+
+    def test_candidate_similarity(self):
+        self.assertEqual(crawl.candidate_similarity(["a", "b"], ["b", "a"]), 1.0)
+        self.assertEqual(crawl.candidate_similarity(["a", "b", "c", "d"], ["a", "b", "c", "e"]), 0.6)
+        self.assertEqual(crawl.candidate_similarity([], []), 0.0)
 
     def test_threshold_uses_chain_override_and_small_list_rule(self):
         self.assertEqual(crawl.burst_threshold({"slug": "x"}, 5), 3)          # 小さい一覧: 7割(最低3)

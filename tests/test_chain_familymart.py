@@ -60,8 +60,8 @@ class TestBuild(unittest.TestCase):
         self.ex = {x["title"]: x["reason"] for x in self.excluded}
 
     def test_counts(self):
-        self.assertEqual(len(self.campaigns), 17)
-        self.assertEqual(len(self.excluded), 54)
+        self.assertEqual(len(self.campaigns), 16)
+        self.assertEqual(len(self.excluded), 55)
 
     def test_fields(self):
         c = self.by["2612_colahotsnack_cp"]
@@ -88,6 +88,15 @@ class TestBuild(unittest.TestCase):
         # URLだけにPOSAがある(タイトルは「還元」)
         self.assertIn("決済系", self.ex["【ファミリーマート限定】金曜日限定10％還元キャンペーン開催中！"])
 
+    def test_weekly_1buy1_is_excluded_but_one_off_item_campaigns_are_kept(self):
+        for t in ("ファミマのおトクが止まらない!? 1個買うと、1個もらえる", "ファミペイを提示して1個買うと、1個もらえる！"):
+            self.assertIn("週替わり", self.ex[t])
+        for cid in ("2023_1buy1-receipt_cp", "famipay_1buy1"):
+            self.assertNotIn(cid, self.by)
+        # 特定商品の単発キャンペーン(キリンビール2本で1個もらえる)は対象のまま
+        self.assertIn("2612_beerfamikara_cp", self.by)
+        self.assertIn("2612_p30th_cp", self.by)
+
     def test_redirects_and_external_are_excluded(self):
         self.assertIn("転送", self.ex["毎週火曜日限定セール"])
         self.assertIn("転送", self.ex["ファミチキブランドページ"])
@@ -113,7 +122,8 @@ class TestBuild(unittest.TestCase):
             self.assertFalse({"description", "image", "img"} & set(c))
 
     def test_discount_word_makes_a_measure(self):
-        html = HTML.replace("ファミマのおトクが止まらない!? 1個買うと、1個もらえる", "新登場の冬スイーツ 100円引き")
+        html = HTML.replace("ファミマのおトクが止まらない!? 1個買うと、1個もらえる", "新登場の冬スイーツ 100円引き").replace(
+            "2023_1buy1-receipt_cp.html", "2612_sweets_cp.html")  # 週替わり企画の枠を別の施策に差し替えて確認
         c = {c["title"]: c for c in f.build(f.parse_list(html, TODAY))[0]}["新登場の冬スイーツ 100円引き"]
         self.assertEqual((c["category"], c["benefit"]), ("値引き", "100円引き"))
 
@@ -140,9 +150,9 @@ class TestCrawlThroughEngine(unittest.TestCase):
             stats = {}
             crawl.run_chain(s, f, getter, TODAY, {}, stats)
             self.assertEqual(calls, ["https://www.family.co.jp/campaign.html"])
-            self.assertEqual(stats["familymart"]["new_campaigns"], 17)
-            self.assertEqual(stats["familymart"]["excluded"], 54)
-            self.assertEqual(len(s.load_chain("familymart")), 17)
+            self.assertEqual(stats["familymart"]["new_campaigns"], 16)
+            self.assertEqual(stats["familymart"]["excluded"], 55)
+            self.assertEqual(len(s.load_chain("familymart")), 16)
 
     def test_offline_mode_reads_fixture(self):
         g = crawl.OfflineGetter(FIXTURES, [f]).for_chain(f.CHAIN)
@@ -158,15 +168,14 @@ class TestCrawlThroughEngine(unittest.TestCase):
             self.assertEqual((r["status"], r["ended_on"]), ("ended", "2026-12-14"))
             self.assertEqual(s.load("familymart", "2612_beerfamikara_cp")["status"], "active")
 
-    def test_weekly_period_update_is_kept_in_one_record(self):
-        # 週替わりの「1個買うと、1個もらえる」は同じURLのまま期間だけ変わる(1件のまま更新)
+    def test_weekly_1buy1_is_not_recorded(self):
+        """週替わりの「1個買うと、1個もらえる」(一般版・ファミペイ版)は、セブンのプライチと同じく記録しない。"""
         next_week = HTML.replace("12月8日（火） ～ 12月14日（月）", "12月15日（火） ～ 12月21日（月）")
         with TempStore() as s:
             crawl.run_chain(s, f, lambda u: HTML, TODAY, {}, {})
             crawl.run_chain(s, f, lambda u: next_week, d("2026-12-15"), {}, {})
-            r = s.load("familymart", "2023_1buy1-receipt_cp")
-            self.assertEqual((r["start_date"], r["end_date"], r["status"]), ("2026-12-15", "2026-12-21", "active"))
-            self.assertEqual(len(s.load_chain("familymart")), 17)
+            self.assertIsNone(s.load("familymart", "2023_1buy1-receipt_cp"))
+            self.assertIsNone(s.load("familymart", "famipay_1buy1"))
 
 
 if __name__ == "__main__":

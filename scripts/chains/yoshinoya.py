@@ -33,8 +33,8 @@ CHAIN = {
     "base_url": BASE,
     "official_url": LIST_URL,
     "source_label": "吉野家公式サイト",
-    "color": "#EF6C00",
-    "color_dark": "#FFB74D",
+    "color": "#B85C00",
+    "color_dark": "#FFA726",
     "order": 30,
     "max_requests_per_run": 10,  # 通常は一覧1回(+robots.txt 1回)
     "request_interval_seconds": 3,

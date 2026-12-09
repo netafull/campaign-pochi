@@ -84,6 +84,51 @@ class TestGetter(unittest.TestCase):
         with self.assertRaises(BlockedError):
             g.for_chain(CHAIN)(URL)
 
+    def test_robots_403_is_treated_as_missing_rfc9309(self):
+        """ココスのようにrobots.txtが403を返すサイトは、robots.txt無し(全許可)として一覧を取りに行く。"""
+        g, calls, _ = make_getter({"https://example.test/robots.txt": BlockedError("HTTP 403", status=403), URL: "ok"})
+        self.assertEqual(g.for_chain(CHAIN)(URL), "ok")
+        self.assertEqual([c[0] for c in calls], ["https://example.test/robots.txt", URL])
+
+    def test_robots_401_is_treated_as_missing(self):
+        g, _, _ = make_getter({"https://example.test/robots.txt": BlockedError("HTTP 401", status=401), URL: "ok"})
+        self.assertEqual(g.for_chain(CHAIN)(URL), "ok")
+
+    def test_robots_429_still_blocks(self):
+        g, _, _ = make_getter({"https://example.test/robots.txt": BlockedError("HTTP 429", status=429), URL: "ok"})
+        with self.assertRaises(BlockedError):
+            g.for_chain(CHAIN)(URL)
+
+    def test_robots_challenge_page_still_blocks(self):
+        g, _, _ = make_getter({"https://example.test/robots.txt": BlockedError("challenge page detected"), URL: "ok"})
+        with self.assertRaises(BlockedError):
+            g.for_chain(CHAIN)(URL)
+
+    def test_robots_request_limit_still_stops(self):
+        g, _, _ = make_getter({URL: "a"})
+        with self.assertRaises(crawl.RequestLimitError):
+            g.for_chain({"slug": "x", "max_requests_per_run": 1})(URL)  # robots.txt で上限に達する
+
+    def test_page_403_is_still_blocked_even_if_robots_403(self):
+        g, _, _ = make_getter({"https://example.test/robots.txt": BlockedError("HTTP 403", status=403),
+                               URL: BlockedError("HTTP 403", status=403)})
+        with self.assertRaises(BlockedError):
+            g.for_chain(CHAIN)(URL)
+
+    def test_fetch_carries_http_status(self):
+        import io
+        import urllib.error
+        from unittest import mock
+
+        import fetch as fetch_mod
+        for code, exc in ((403, BlockedError), (401, BlockedError), (429, BlockedError), (404, NotFoundError)):
+            err = urllib.error.HTTPError(URL, code, "x", {}, io.BytesIO(b""))
+            with mock.patch.object(fetch_mod.urllib.request, "urlopen", side_effect=err):
+                with self.assertRaises(exc) as cm:
+                    fetch_mod.fetch(URL, "ua")
+            if exc is BlockedError:
+                self.assertEqual(cm.exception.status, code)
+
     def test_run_chain_marks_robots_as_list_failed(self):
         g, _, _ = make_getter({"https://example.test/robots.txt": "User-agent: *\nDisallow: /\n"})
         m = fake_chain()
@@ -101,6 +146,26 @@ class TestRegistry(unittest.TestCase):
         self.assertIn("yoshinoya", slugs)
         for m in chain_registry.load_chains():
             self.assertLessEqual(m.CHAIN["max_requests_per_run"], 50)
+
+    def test_chain_colors_and_orders_are_unique_and_readable(self):
+        """色(ライト/ダーク)・表示順がチェーン間で重ならず、バッジの文字(ライト=白、ダーク=#17130f)が読める。"""
+        def lum(h):
+            c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            r, g, b = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+        def contrast(a, b):
+            hi, lo = sorted((lum(a), lum(b)), reverse=True)
+            return (hi + 0.05) / (lo + 0.05)
+        chains = [m.CHAIN for m in chain_registry.load_chains()]
+        self.assertEqual(len({c["order"] for c in chains}), len(chains))
+        self.assertEqual(len({c["color"].lower() for c in chains}), len(chains))
+        self.assertEqual(len({c["color_dark"].lower() for c in chains}), len(chains))
+        for c in chains:
+            self.assertGreaterEqual(contrast(c["color"], "#ffffff"), 4.5, c["slug"])
+            self.assertGreaterEqual(contrast(c["color_dark"], "#17130f"), 4.5, c["slug"])
+            self.assertNotIn(c["color"].lower(), ("#5e35b1",))  # サイトのアクセント色と被らない
+            self.assertNotIn(c["color_dark"].lower(), ("#b39ddb",))
 
     def test_validation(self):
         chain_registry.validate_chain_module(fake_chain("fake"), "fake")

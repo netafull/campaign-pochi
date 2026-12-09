@@ -5,8 +5,9 @@
 一覧はタイトルと投稿日だけで期間が無いため、記録対象になった**未記録の記事だけ**詳細を1回取る
 (crawl の第3引数 known)。詳細の期間は「■期間：…」の定型を第一に読み、無ければ
 「予約期間」「実施期間」などの欄、それも無ければ本文で最初に出る日付範囲を使う。
-取得の注意: robots.txt は HTTP 403(S3 の「キーなし」ページ。中身は404相当のHTML)を返す。エンジンはこれを
-ブロックと解釈するので、共通側の対応が要る(最終報告を参照)。
+取得の注意: robots.txt は HTTP 403(S3 の「キーなし」ページ。中身は404相当のHTML)を返す。エンジン(Getter._robots)は
+RFC 9309 に従い、robots.txt の 401・403・404 などの4xx(429を除く)を「robots.txt 無し=全許可」として扱う。
+一覧・詳細ページの 403 は従来どおりブロック扱いで止まる。
 パーサ(parse_list・parse_detail)はネットワークに触れない純粋関数。
 
 記録するかどうかの判断基準(is_measure):
@@ -40,8 +41,8 @@ CHAIN = {
     "base_url": BASE,
     "official_url": BASE + "/news/{year}/campaign/".format(year=datetime.date.today().year),
     "source_label": "ココス公式サイト",
-    "color": "#2E7D32",
-    "color_dark": "#A5D6A7",
+    "color": "#AD1457",
+    "color_dark": "#F48FB1",
     "order": 60,
     "max_requests_per_run": 14,  # robots.txt + 一覧1〜2回(1〜2月は前年も) + 未記録の詳細(通常0〜3件、初回は5件前後)
     "request_interval_seconds": 3,

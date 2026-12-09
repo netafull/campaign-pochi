@@ -44,6 +44,7 @@ JST = datetime.timezone(datetime.timedelta(hours=9))
 MIN_INTERVAL = 3.0  # 同じホストへは何があっても3秒未満にしない
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$")
 BURST_KEY = "_suspected_restructure"
+BURST_ACCEPTED_KEY = "_burst_accepted"
 BURST_ESCALATE_DAYS = 3
 
 
@@ -137,7 +138,7 @@ class RequestLimitError(Exception):
 
 class Getter:
     """チェーンごとに getter(url)->str を作る。リクエスト数の上限・同じホストへの間隔(3秒以上)・
-    robots.txt の確認(ホストごとに1回。404とHTMLは全許可)をここで行う。素のUA(config の user_agent)だけを使う。"""
+    robots.txt の確認(ホストごとに1回。401・403・404などの4xx(429を除く)とHTMLは全許可)をここで行う。素のUA(config の user_agent)だけを使う。"""
 
     def __init__(self, fetcher=fetch, sleep=time.sleep, monotonic=time.monotonic):
         self.fetcher = fetcher
@@ -174,7 +175,16 @@ class Getter:
                 text = self._request(chain_def, base + "/robots.txt")
             except NotFoundError:
                 pass
-            except (BlockedError, RequestLimitError):
+            except BlockedError as e:
+                # RFC 9309 2.3.1.3: robots.txt が 4xx(401・403・404 など)なら「robots.txt 無し」=全許可。
+                # ただし 429(レート制限)とチャレンジ画面(status=None)は従来どおりブロックとして止める。
+                # 一覧・詳細ページの 403 はここを通らず、従来どおりブロック扱い。
+                if e.status in (401, 403):
+                    print(f"[info] {chain_def['slug']} {base}/robots.txt が HTTP {e.status}(robots.txt無し=全許可として扱う)",
+                          file=sys.stderr)
+                else:
+                    raise
+            except RequestLimitError:
                 raise
             except Exception as e:  # noqa: BLE001
                 print(f"[warn] {chain_def['slug']} {base}/robots.txt 取得失敗(全許可として続行): {e}", file=sys.stderr)
@@ -310,6 +320,12 @@ def burst_threshold(chain_def: dict, list_size: int) -> int:
     return max(lo, int(list_size * ratio))
 
 
+def candidate_similarity(a, b) -> float:
+    """2つの候補ID集合の一致率(Jaccard: 共通/和集合)。どちらも空なら0。"""
+    a, b = set(a), set(b)
+    return len(a & b) / len(a | b) if (a | b) else 0.0
+
+
 def burst_filter(store: Store, chain_def: dict, items: dict, baseline, pending: dict, st: dict, today: str) -> dict:
     """items({id: 正規化済みキャンペーン}) を受け取り、歯止めが働かなければそのまま返す。
     働いたら、既存レコードのある項目だけを返し(最終確認日の更新だけは続ける)、st["list_ok"]=False にして保留を記録する。
@@ -325,16 +341,41 @@ def burst_filter(store: Store, chain_def: dict, items: dict, baseline, pending: 
         chain_pending.pop(BURST_KEY, None)
         return items
     prev = chain_pending.get(BURST_KEY) or {}
+    # 自動受け入れ: 前回(別の日)に保留した候補の集合と今回の集合がほぼ同じなら、構造変更ではなく
+    # キャンペーンの本当の入れ替わり(年末年始・月替わりなど)とみなして受け入れる。同じ日の再実行は数えない。
+    # 集合が日によって大きく違う(ID生成が壊れている疑い)ときは受け入れず、保留を続ける。
+    similarity = None
+    if (prev.get("reason") == "suspected_restructure" and prev.get("candidates") and prev.get("date")
+            and prev["date"] < today):
+        similarity = candidate_similarity(prev["candidates"], candidates)
+        if similarity >= float(cfg("new_burst_accept_ratio", 0.8)):
+            chain_pending.pop(BURST_KEY, None)
+            log = chain_pending.setdefault(BURST_ACCEPTED_KEY, [])
+            log.append({"date": today, "count": len(candidates), "held_since": prev.get("first_date") or prev["date"],
+                        "similarity": round(similarity, 2)})
+            del log[:-10]
+            st["burst_accepted"] = {"count": len(candidates), "held_since": prev.get("first_date") or prev["date"],
+                                    "similarity": round(similarity, 2)}
+            print(f"[info] {chain}: 新規候補{len(candidates)}件(閾値{limit}件)を、{prev['date']}に保留した候補と"
+                  f"一致率{similarity:.0%}で再び確認。構造変更ではなく本当の入れ替わりとみなして受け入れた({today})",
+                  file=sys.stderr)
+            return items
     days = int(prev.get("consecutive_days") or 1) if prev.get("date") == today else int(prev.get("consecutive_days") or 0) + 1
+    # 同じ日の再実行では、別の日の比較に使う「最初に保留した日の集合」を上書きしない
+    keep = prev.get("date") == today and prev.get("candidates")
     chain_pending[BURST_KEY] = {
         "reason": "suspected_restructure", "count": len(candidates), "threshold": limit,
         "list_size": len(items), "date": today, "consecutive_days": days,
         "first_date": prev.get("first_date") or today, "sample": sorted(candidates)[:5],
+        "candidates": prev["candidates"] if keep else sorted(candidates),
     }
     st["suspected_restructure"] = {"count": len(candidates), "threshold": limit, "consecutive_days": days}
     st["list_ok"] = False
     msg = (f"[WARNING] {chain}: 新規候補が一度に{len(candidates)}件(閾値{limit}件・一覧{len(items)}件)。"
            "公式のサイト構造変更の疑い。この回は新規を記録せず、終了判定も行わない")
+    if similarity is not None:
+        msg += (f" [前回の保留との一致率{similarity:.0%}(受け入れは{float(cfg('new_burst_accept_ratio', 0.8)):.0%}以上)。"
+                "候補が日によって大きく違うのでID生成の不具合も疑う]")
     if days >= BURST_ESCALATE_DAYS:
         msg += f" [{days}日連続で保留中。運営者の判断が必要]"
     print(msg, file=sys.stderr)

@@ -24,8 +24,10 @@ jobs:
     # 実行環境が変わって動かなくなるのを避けるため、現在のUbuntu 24.04に固定している。
     # 切り替えるときは動作を確認してから変えること
     runs-on: ubuntu-24.04
-    # 各社3秒間隔で、一覧ページ(+robots.txt)を取得する。チェーンごとの上限は各 chains/<slug>.py の
-    # CHAIN["max_requests_per_run"]。チェーンが増えても待ち時間は(合計リクエスト数×3秒)程度なので、時間には余裕を持たせる
+    # 9チェーン(seven 30・familymart 6・yoshinoya 10・tullys 10・dennys 8・cocos 14・joyfull 8・skylark 6・kura 16)の
+    # リクエスト上限の合計は108件(robots.txt を含む)。チェーンごとの上限は各 chains/<slug>.py の CHAIN["max_requests_per_run"]。
+    # 同じホストへの3秒間隔の待ちは最大でも 108×3秒 ≒ 5.4分(別ホストは待たない)。通常の日は約20〜30件で数分。
+    # 初回(未記録の詳細が多い日)でも十分に収まるよう、応答時間の余裕を含めて30分にしている
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2

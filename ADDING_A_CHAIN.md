@@ -17,12 +17,12 @@ CHAIN = {
     "slug": "yoshinoya",            # 必須。ファイル名と一致、英小文字で始まる英数字（2〜31字）
     "name": "吉野家",                # 必須。表示名
     "base_url": "https://www.yoshinoya.com",   # 必須。https で始める
-    "color": "#EF6C00",             # 必須。バッジ色（ライト）。他チェーンと被らない色
-    "color_dark": "#FFB74D",        # 必須。ダークモード用の明るい色
+    "color": "#B85C00",             # 必須。バッジ色（ライト）。白文字で読める濃さ(コントラスト4.5以上)。他チェーン・サイトのアクセント紫と被らない色
+    "color_dark": "#FFA726",        # 必須。ダークモード用の明るい色(文字色 #17130f で読める)
     "max_requests_per_run": 10,     # 必須。1回の実行で使える最大リクエスト数（robots.txt 1回を含む）。小さく
     "official_url": "https://www.yoshinoya.com/campaign/",  # 任意。チェーン別ページの「公式の一覧」リンク
     "source_label": "吉野家公式サイト",   # 任意。個別ページの「出典」表記
-    "order": 30,                    # 任意。表示順（小さいほど先。既定100、同順位は slug 順）
+    "order": 30,                    # 任意。表示順（小さいほど先。既定100、同順位は slug 順）。他チェーンと重ねない
     "request_interval_seconds": 3,  # 任意。3秒未満にしても3秒に引き上げられる
     "new_burst_min": 8,             # 任意。歯止め(新規が一度にこの件数を超えたら保留)の下限。件数が多いチェーンだけ上げる
 }
@@ -36,7 +36,7 @@ def crawl(getter, today):   # today は datetime.date（日本時間）
 ```
 
 ### `crawl(getter, today) -> CrawlResult`
-- `getter(url) -> str`: 上限・間隔・robots.txt はエンジンが管理する。robots.txt で禁止されたURLは `RobotsDisallowedError` になり、そのチェーンはその日「一覧取得失敗」扱い（終了判定をしない）。自分で `urllib` などを使わない。`BlockedError`（403・429・チャレンジ）は**捕まえずにそのまま投げる**（エンジンが止めて通知する）。404 だけは `fetch.NotFoundError` を捕まえてよい。
+- `getter(url) -> str`: 上限・間隔・robots.txt はエンジンが管理する。robots.txt で禁止されたURLは `RobotsDisallowedError` になり、そのチェーンはその日「一覧取得失敗」扱い（終了判定をしない）。自分で `urllib` などを使わない。`BlockedError`（403・429・チャレンジ）は**捕まえずにそのまま投げる**（エンジンが止めて通知する）。ただし robots.txt だけは、401・403・404 などの4xx（429を除く）をエンジンが「robots.txt 無し＝全許可」として扱う（RFC 9309。ココスが該当）。404 だけは `fetch.NotFoundError` を捕まえてよい。
 - `complete`: **一覧が完全に取れたか**。ページ送りの途中で失敗した・詳細が取れず期間が不明な項目があった・一部の一覧をスキップした、のどれかなら `False`。`False` の日は、そのチェーンの終了判定を一切しない（取れた分の新規は記録される）。迷ったら `False`。
 - `campaigns`: キャンペーンの dict のリスト。
 - `excluded`: 記録しなかった項目 `[{"title": ..., "reason": ...}]`（実行ログ・レポート用。保存はしない）。
@@ -69,6 +69,22 @@ def crawl(getter, today):   # today は datetime.date（日本時間）
 - 構造が違えば `ValueError`、0件は空リスト。
 - **記録するかどうかの判断基準**（施策か、期間限定商品・フェアの紹介か）をモジュールの冒頭コメントに書く。基準は共通: 期間が読めて、名前に施策の語（値引き・クーポン・ポイント・抽選・プレゼント・福袋）があるものを記録し、「新発売」「フェア開催」だけのものは記録しない。フェアに紐づく施策は記録する。
 - 終了日が無い常設型の施策は `end_date=None` のまま記録する（「公式発表が見当たりません」と表示される）。
+
+### 色・表示順の割り当て済みの値（新しいチェーンは被らない値を選ぶ）
+コンビニ→ファストフード→カフェ→ファミレス→回転寿司の順に10刻み。色はライト（白文字のバッジ）／ダーク（文字色 #17130f）。サイトのアクセント紫 `#5E35B1`／`#B39DDB` は使わない。
+`tests/test_getter.py` の `test_chain_colors_and_orders_are_unique_and_readable` が、重複とコントラスト(4.5以上)を確認する。
+
+| order | slug | color | color_dark |
+|---|---|---|---|
+| 10 | seven | `#2E7D32` | `#81C784` |
+| 20 | familymart | `#0277BD` | `#4FC3F7` |
+| 30 | yoshinoya | `#B85C00` | `#FFA726` |
+| 40 | tullys | `#8D6E63` | `#D7A98B` |
+| 50 | dennys | `#7F6000` | `#FFEE58` |
+| 60 | cocos | `#AD1457` | `#F48FB1` |
+| 70 | joyfull | `#B71C1C` | `#FF5252` |
+| 80 | skylark | `#37474F` | `#B0BEC5` |
+| 90 | kura | `#00796B` | `#4DB6AC` |
 
 ## 3. テスト（`tests/test_<slug>.py`、unittest、ネットワークなし）
 

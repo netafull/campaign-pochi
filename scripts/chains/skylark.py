@@ -49,9 +49,9 @@ CHAIN = {
     "base_url": BASE,
     "official_url": SKPOINT_URL,
     "source_label": "すかいらーくグループ公式サイト",
-    "color": "#C2185B",
-    "color_dark": "#F48FB1",
-    "order": 60,
+    "color": "#37474F",
+    "color_dark": "#B0BEC5",
+    "order": 80,
     "max_requests_per_run": 6,  # robots.txt 1 + ポイント一覧 1 + 特設2 = 通常4回
     "request_interval_seconds": 3,
 }
