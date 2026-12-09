@@ -856,7 +856,9 @@ def render_facts(item: dict, today: datetime.date) -> str:
     src = item.get("source_url")
     if src and src != item.get("official_url"):
         label = chain.get("source_label") or f"{chain_name(item['chain'])}公式サイト"
-        trs += f"<tr><th>出典</th><td>{link_html(label, src)}</td></tr>"
+        if re.match(r"https?://(www\.)?prtimes\.jp/", src):   # 期間の補足で公式リリースを出典にしたとき
+            label = f"{chain_name(item['chain'])}の公式プレスリリース（PR TIMES）"
+        trs +=f"<tr><th>出典</th><td>{link_html(label, src)}</td></tr>"
     fs = d_of(item.get("first_seen"))
     if fs:
         trs += f"<tr><th>記録を始めた日</th><td>{esc(cc.jp_date(fs, False))}</td></tr>"
