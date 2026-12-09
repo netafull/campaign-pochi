@@ -5,6 +5,7 @@
 ・カテゴリ推定: infer_category(チェーン側で上書きしてよい)
 ・特典・条件の骨格の抜き出し: extract_benefit / extract_conditions(タイトルの語だけから。説明文は読まない)
 ・テキスト整形: html_to_text など
+・期間の補足(人が公式リリースで確認した期間): load_period_supplements / find_period_supplement
 ・チェーンが返す結果の型: CrawlResult
 
 チェーンのパーサ(scripts/chains/<slug>.py)はこのモジュールだけを import すればよい。
@@ -14,9 +15,11 @@ from __future__ import annotations
 
 import datetime
 import html
+import json
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Optional
 
 CATEGORIES = ("値引き", "クーポン", "ポイント", "抽選・プレゼント", "福袋", "その他")
@@ -312,3 +315,68 @@ def extract_conditions(title: str) -> Optional[str]:
             if t and not any(t in o or o in t for o in out):
                 out.append(t)
     return "、".join(out[:2]) or None
+
+
+# ---------------------------------------------------------------------------
+# 期間の補足(人が公式プレスリリース等で確認した期間。period_supplements.json)
+# ---------------------------------------------------------------------------
+# 特設ページが画像だけで期間が文字で取れないときに、チェーン側が使う。ページから期間が取れたときは
+# 使わない(ページの値が優先)。自動巡回で PR TIMES などへは行かない。人が確認した事実を書くだけ。
+
+PERIOD_SUPPLEMENTS_PATH = Path(__file__).resolve().parent.parent / "period_supplements.json"
+_SUPPLEMENT_REQUIRED = ("chain", "official_url", "title_contains", "start_date", "end_date", "source_url")
+
+
+def _norm_url(u: str) -> str:
+    """URL照合用: 前後の空白・フラグメント・末尾のスラッシュを無視する。"""
+    return (u or "").strip().split("#")[0].rstrip("/")
+
+
+def load_period_supplements(path=None) -> list:
+    """period_supplements.json の supplements を検証して返す。ファイルが無ければ空リスト。
+    形式が壊れていれば ValueError(黙って無視すると、期間が付かない理由が分からなくなるため)。"""
+    p = Path(path) if path else PERIOD_SUPPLEMENTS_PATH
+    if not p.exists():
+        return []
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise ValueError(f"{p.name} がJSONとして読めません: {e}") from e
+    items = data.get("supplements", []) if isinstance(data, dict) else None
+    if not isinstance(items, list):
+        raise ValueError(f"{p.name}: supplements が配列ではありません")
+    out = []
+    for i, it in enumerate(items):
+        if not isinstance(it, dict):
+            raise ValueError(f"{p.name}: supplements[{i}] がオブジェクトではありません")
+        for k in _SUPPLEMENT_REQUIRED:
+            if not it.get(k):
+                raise ValueError(f"{p.name}: supplements[{i}] に {k} がありません")
+        try:
+            sd = datetime.date.fromisoformat(it["start_date"])
+            ed = datetime.date.fromisoformat(it["end_date"])
+        except (TypeError, ValueError) as e:
+            raise ValueError(f"{p.name}: supplements[{i}] の日付が YYYY-MM-DD ではありません") from e
+        if ed < sd:
+            raise ValueError(f"{p.name}: supplements[{i}] の終了日が開始日より前です")
+        if not re.match(r"^https?://", it["official_url"]) or not re.match(r"^https?://", it["source_url"]):
+            raise ValueError(f"{p.name}: supplements[{i}] のURLが http(s) ではありません")
+        out.append(it)
+    return out
+
+
+def find_period_supplement(chain: str, url: str, title: str, supplements=None) -> Optional[dict]:
+    """チェーン・公式ページのURL・タイトルに含まれる語の**すべてが一致**した補足を返す(無ければ None)。
+    URLだけ一致してタイトルが違うとき(同じ枠に別のキャンペーンが載ったとき)は当てない。
+    supplements を省略すると period_supplements.json を読む。"""
+    if supplements is None:
+        supplements = load_period_supplements()
+    t = nfkc(title)
+    for it in supplements:
+        if it["chain"] != chain:
+            continue
+        if _norm_url(it["official_url"]) != _norm_url(url):
+            continue
+        if nfkc(it["title_contains"]) in t:
+            return it
+    return None

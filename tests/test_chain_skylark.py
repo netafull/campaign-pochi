@@ -51,11 +51,36 @@ class TestSkpoint(unittest.TestCase):
 
 class TestSlots(unittest.TestCase):
     def test_slot_pages_without_period_are_excluded(self):
+        # 補足が無ければ(supplements=[])、画像だけで期間が文字に無い特設ページは記録しない
         for html, url in ((CAMP1, sk.SLOT_URLS[0]), (CAMP2, sk.SLOT_URLS[1])):
-            campaigns, excluded = sk.build_slot(sk.parse_slot(html, url, TODAY))
+            campaigns, excluded = sk.build_slot(sk.parse_slot(html, url, TODAY), [])
             self.assertEqual(campaigns, [])
             self.assertEqual(len(excluded), 1)
             self.assertIn("期間", excluded[0]["reason"])
+
+    def test_half_price_festival_recorded_from_supplement(self):
+        c, x = sk.build_slot(sk.parse_slot(CAMP2, sk.SLOT_URLS[1], TODAY))  # 実際の period_supplements.json
+        self.assertEqual(x, [])
+        r = c[0]
+        self.assertEqual(r["title"], "すかいらーくグループ 年末大感謝半額クーポン祭り")
+        self.assertEqual((r["category"], r["start_date"], r["end_date"]), ("クーポン", "2026-12-03", "2026-12-21"))
+        self.assertEqual(r["benefit"], "14ブランドの対象97品が半額")
+        self.assertIn("しゃぶ葉", r["conditions_note"])
+        self.assertEqual(len(r["brands"]), 14)
+        self.assertEqual(r["official_url"], sk.SLOT_URLS[1])
+        self.assertEqual(r["source_url"], "https://prtimes.jp/main/html/rd/p/000000768.000017486.html")
+
+    def test_campaign1_stays_excluded_with_real_supplements(self):
+        c, x = sk.build_slot(sk.parse_slot(CAMP1, sk.SLOT_URLS[0], TODAY))
+        self.assertEqual(c, [])
+        self.assertEqual(len(x), 1)
+
+    def test_page_period_wins_over_supplement(self):
+        html = CAMP2.replace("年末大感謝！すかいらーくグループ合同の半額クーポン祭りが開催。",
+                             "年末大感謝！2026年12月5日～12月19日、すかいらーくグループ合同の半額クーポン祭りが開催。")
+        c, _ = sk.build_slot(sk.parse_slot(html, sk.SLOT_URLS[1], TODAY))
+        self.assertEqual((c[0]["start_date"], c[0]["end_date"]), ("2026-12-05", "2026-12-19"))
+        self.assertEqual(c[0]["source_url"], sk.SLOT_URLS[1])  # 補足のリリースURLは使わない
 
     def test_brands_read_from_menu_images(self):
         e = sk.parse_slot(CAMP2, sk.SLOT_URLS[1], TODAY)
@@ -98,8 +123,8 @@ class TestCrawlThroughEngine(unittest.TestCase):
             stats = {}
             crawl.run_chain(s, sk, getter, TODAY, {}, stats)
             self.assertEqual(calls, [sk.SKPOINT_URL] + sk.SLOT_URLS)
-            self.assertEqual(stats["skylark"]["new_campaigns"], 1)
-            self.assertEqual(stats["skylark"]["excluded"], 2)
+            self.assertEqual(stats["skylark"]["new_campaigns"], 2)
+            self.assertEqual(stats["skylark"]["excluded"], 1)
             self.assertNotIn("error", stats["skylark"])
 
     def test_forbidden_hosts_are_not_used(self):
@@ -116,7 +141,7 @@ class TestCrawlThroughEngine(unittest.TestCase):
         with TempStore() as s:
             stats = {}
             crawl.run_chain(s, sk, getter, TODAY, {}, stats)
-            self.assertEqual(stats["skylark"]["new_campaigns"], 1)
+            self.assertEqual(stats["skylark"]["new_campaigns"], 2)
             self.assertNotIn("error", stats["skylark"])
 
     def test_ends_after_end_date(self):

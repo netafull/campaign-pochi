@@ -64,6 +64,9 @@ def crawl(getter, today):   # today は datetime.date（日本時間）
 - 事実の抜き出し: `extract_benefit`、`extract_conditions`。
 - テキスト: `html_to_text`、`nfkc`。
 
+### 期間の補足（任意）
+特設ページが画像だけで期間が文字に無いときは、`campaign_common.find_period_supplement(chain_slug, 公式ページURL, タイトル, supplements)` で `period_supplements.json` の補足（人が公式リリースで確認した期間）を探せる。**ページから期間が取れなかったときだけ**呼び、見つかれば `start_date`・`end_date`・`benefit`・`conditions_note`・`source_url` を補足の値で記録、`None` なら従来どおり除外する（ページに期間があれば補足は使わない）。`supplements` を省略するとファイルを読む（テストでは `[]` や自作のリストを渡せる）。手本は `chains/skylark.py` の `build_slot`。補足の書き方・運用は README の「期間の補足」。補足ファイルの編集は人がやる（エージェントが自分で期間を書き足さない）。
+
 ### パーサの書き方（ルール）
 - パーサ（HTML → 項目のリスト）は**ネットワークに触れない純粋関数**にして、`crawl` から呼ぶ。テストが fixture だけで回る。
 - 構造が違えば `ValueError`、0件は空リスト。

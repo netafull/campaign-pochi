@@ -9,13 +9,17 @@ brands に入れる。ブランド単独のフェア(/gusto/menu/fair/ など)�
      のように文字で書かれる。
   2. /campaign1/ ・ 3. /campaign2/ … グループ合同の特設ページ(枠は使い回され、中身は入れ替わる)。
      本文はほぼ画像で、読めるのは <title>・og:title・meta description だけ。
-     そこから期間が読めたときだけ記録する(2026-12-09 時点の2ページは期間が文字で無く、どちらも記録されない)。
+     そこから期間が読めたときは記録する。読めないときは period_supplements.json の補足(人が公式プレスリリースで
+     確認した期間。URLとタイトルの両方が一致したものだけ)を探し、あれば記録、無ければ除外する
+     (2026-12-09 時点: /campaign2/ の半額クーポン祭りは補足で記録、/campaign1/ は期間が無く除外)。
+     ページから期間が読めたときは、補足があってもページの値を使う。
   /cross_brand/coupon/ は「すかいらーくアプリの紹介」で、個々のクーポンも施策も載っていない常設案内なので、
   取得しない。
   アクセスしてはいけないホスト(corp.skylark.co.jp・takeout.skylark.co.jp)と PR TIMES には触れない。
 
 記録するかどうかの判断基準(is_measure):
-  1. 期間が日付で読めること(開始日か終了日のどちらか)。画像だけで期間が文字に無いものは記録しない
+  1. 期間が日付で読めること(開始日か終了日のどちらか)。ページの文字で読めないときは、人が公式リリースで
+     確認した補足(period_supplements.json)があれば使う。どちらも無いものは記録しない
      (終了日が無いまま「開催中」が残り続けるのを避ける)。
   2. 施策のカテゴリであること(値引き・クーポン・ポイント・抽選・プレゼント・福袋)。
      名前から施策の語が見つからないもの(ジョブチューン掲載メニューの特集のような商品紹介)は記録しない。
@@ -31,7 +35,8 @@ import re
 from urllib.parse import urljoin
 
 from campaign_common import (CrawlResult, MEASURE_CATEGORIES, extract_benefit, extract_conditions,
-                             html_to_text, infer_category, iso, nfkc, parse_period)
+                             find_period_supplement, html_to_text, infer_category, iso, load_period_supplements,
+                             nfkc, parse_period)
 
 try:  # 404 だけは捕まえてよい(スロットページが無くなることがある)
     from fetch import NotFoundError
@@ -162,7 +167,7 @@ def is_measure(entry: dict, category: str) -> tuple[bool, str]:
     return True, ""
 
 
-def _record(cid: str, e: dict, category: str, source_url: str) -> dict:
+def _record(cid: str, e: dict, category: str, source_url: str, supplement: dict | None = None) -> dict:
     rec = {
         "id": cid,
         "title": e["title"],
@@ -174,6 +179,12 @@ def _record(cid: str, e: dict, category: str, source_url: str) -> dict:
         "official_url": e["url"],
         "source_url": source_url,
     }
+    if supplement:  # ページに期間が無く、人が公式リリースで確認した補足を使うとき
+        rec["start_date"] = supplement["start_date"]
+        rec["end_date"] = supplement["end_date"]
+        rec["benefit"] = supplement.get("benefit") or rec["benefit"]
+        rec["conditions_note"] = supplement.get("conditions_note") or rec["conditions_note"]
+        rec["source_url"] = supplement["source_url"]
     if e.get("brands"):
         rec["brands"] = list(e["brands"])
     return rec
@@ -191,19 +202,27 @@ def build_skpoint(entries: list[dict]) -> tuple[list[dict], list[dict]]:
     return campaigns, excluded
 
 
-def build_slot(entry: dict) -> tuple[list[dict], list[dict]]:
+def build_slot(entry: dict, supplements=None) -> tuple[list[dict], list[dict]]:
+    """supplements: 期間の補足のリスト(省略すると period_supplements.json を読む)。"""
     category = infer_category(entry["title"], entry["description"])
+    supplement = None
+    if entry["start"] is None and entry["end"] is None:  # ページから期間が読めたときは補足を使わない
+        supplement = find_period_supplement("skylark", entry["url"], entry["title"], supplements)
+        if supplement:
+            entry = {**entry, "start": datetime.date.fromisoformat(supplement["start_date"]),
+                     "end": datetime.date.fromisoformat(supplement["end_date"])}
     ok, why = is_measure(entry, category)
     if not ok:
         return [], [{"title": entry["title"], "reason": why}]
     # 枠(/campaignN/)は使い回されるので、id はタイトルから作る(中身が変われば別のキャンペーン)
     cid = "grp-" + hashlib.sha1(nfkc(entry["title"]).encode("utf-8")).hexdigest()[:10]
-    return [_record(cid, entry, category, entry["url"])], []
+    return [_record(cid, entry, category, entry["url"], supplement)], []
 
 
 def crawl(getter, today: datetime.date) -> CrawlResult:
     campaigns, excluded = [], []
     complete = True
+    supplements = load_period_supplements()
     c, x = build_skpoint(parse_skpoint(getter(SKPOINT_URL), today))
     campaigns += c
     excluded += x
@@ -213,7 +232,7 @@ def crawl(getter, today: datetime.date) -> CrawlResult:
         except NotFoundError:
             excluded.append({"title": url, "reason": "特設ページが無い(404)"})
             continue
-        c, x = build_slot(parse_slot(html, url, today))
+        c, x = build_slot(parse_slot(html, url, today), supplements)
         campaigns += c
         excluded += x
     return CrawlResult(complete=complete, campaigns=campaigns, excluded=excluded)
