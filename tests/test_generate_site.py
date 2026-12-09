@@ -89,13 +89,18 @@ class TestGenerate(unittest.TestCase):
                 self.assertNotIn("<img", text.replace('<img src="/assets/logo.png"', ""), f)
             self.assertNotIn("説明文テスト本文", read(docs / "search-index.json"))
 
-    def test_ga_tag_omitted_when_empty_and_ads_present(self):
+    def test_ga_tag_follows_config_and_ads_present(self):
         top = read(self.docs / "index.html")
-        self.assertEqual(g.CONFIG["ga_measurement_id"], "")
-        self.assertNotIn("googletagmanager", top)
+        ga = g.CONFIG["ga_measurement_id"]
+        if ga:   # 測定IDがあればタグと開示文を出す
+            self.assertIn("googletagmanager", top)
+            self.assertIn(ga, top)
+            self.assertIn("Googleアナリティクス", top)
+        else:    # 空ならGAタグを出さない
+            self.assertNotIn("googletagmanager", top)
         self.assertIn("pagead2.googlesyndication.com", top)
         self.assertIn("ca-pub-2195959398357532", top)
-        self.assertIn("当サイトはGoogle AdSenseを掲載しています", top)
+        self.assertIn("当サイトはGoogle AdSenseを掲載し", top)
         self.assertIn("ファミレスポチ", top)
         self.assertNotIn("キャンペーンポチ<span", top)  # 自サイトは関連サイトに入れない
         self.assertIn("pochi.netaful.jp", top)
