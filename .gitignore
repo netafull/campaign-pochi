@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+data/run_summary.json
+.venv/
+.cache/
+
+# 秘密情報
+.env
+.env.*
+!.env.example
