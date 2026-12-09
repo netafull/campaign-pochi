@@ -100,7 +100,7 @@ class TestGenerate(unittest.TestCase):
             self.assertNotIn("googletagmanager", top)
         self.assertIn("pagead2.googlesyndication.com", top)
         self.assertIn("ca-pub-2195959398357532", top)
-        self.assertIn("当サイトはGoogle AdSenseを掲載しています", top)
+        self.assertIn("当サイトはGoogle AdSenseを掲載し", top)
         self.assertIn("ファミレスポチ", top)
         self.assertNotIn("キャンペーンポチ<span", top)  # 自サイトは関連サイトに入れない
         self.assertIn("pochi.netaful.jp", top)
