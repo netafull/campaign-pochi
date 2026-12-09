@@ -1,0 +1,121 @@
+{
+ "top_title": "キャンペーンポチ｜チェーンの開催中キャンペーンを、いつまでか期間つきで記録",
+ "site_title": "キャンペーンポチ",
+ "site_tagline": "値引き・クーポン・ポイント・抽選・プレゼント・福袋を、チェーン横断で期間つきで記録する",
+ "site_description": "チェーンの値引き・クーポン・ポイント・抽選・プレゼント・福袋などのキャンペーンを毎日記録し、開催中のものを「いつまで」か期間つきでまとめて見られるサイト。",
+ "site_url": "https://campaign.netaful.jp/",
+ "site_accent": "#5E35B1",
+ "site_accent_dark": "#B39DDB",
+ "ga_measurement_id": "",
+ "adsense_client_id": "ca-pub-2195959398357532",
+ "adsense_ad_slot": "1215675017",
+ "user_agent": "CampaignPochi/1.0 (+https://campaign.netaful.jp/)",
+ "request_interval_seconds": 3,
+ "max_requests_per_run_default": 10,
+ "misses_to_end": 2,
+ "new_burst_min": 8,
+ "new_burst_ratio": 0.6,
+ "new_burst_small_list_ratio": 0.7,
+ "new_burst_small_list_floor": 3,
+ "missing_burst_min": 4,
+ "missing_burst_ratio": 0.7,
+ "ratio_min": 0.5,
+ "ratio_min_prev": 8,
+ "ratio_accept_days": 3,
+ "ending_soon_days": 3,
+ "new_days": 7,
+ "feed_days": 3,
+ "feed_max_items": 20,
+ "related_sites": [
+  {
+   "name": "電書ポチ",
+   "desc": "Kindle本セール",
+   "url": "https://book.netaful.jp/"
+  },
+  {
+   "name": "家電ポチ",
+   "desc": "ガジェット・家電セール",
+   "url": "https://kaden.netaful.jp/"
+  },
+  {
+   "name": "林檎ポチ",
+   "desc": "Apple整備済製品",
+   "url": "https://apple.netaful.jp/"
+  },
+  {
+   "name": "漫画ポチ",
+   "desc": "Webマンガ横断検索",
+   "url": "https://manga.netaful.jp/"
+  },
+  {
+   "name": "マンガ新刊ポチ",
+   "desc": "コミック新刊の発売日をまとめて",
+   "url": "https://shinkan.netaful.jp/"
+  },
+  {
+   "name": "コンビニポチ",
+   "desc": "コンビニ新商品アーカイブ",
+   "url": "https://conbini.netaful.jp/"
+  },
+  {
+   "name": "ファストフードポチ",
+   "desc": "ファストフード限定メニュー",
+   "url": "https://fastfood.netaful.jp/"
+  },
+  {
+   "name": "カフェポチ",
+   "desc": "カフェの季節限定メニュー",
+   "url": "https://cafe.netaful.jp/"
+  },
+  {
+   "name": "回転寿司ポチ",
+   "desc": "回転寿司の期間限定ネタ",
+   "url": "https://sushi.netaful.jp/"
+  },
+  {
+   "name": "カップ麺ポチ",
+   "desc": "カップ麺の新商品",
+   "url": "https://cupmen.netaful.jp/"
+  },
+  {
+   "name": "ファミレスポチ",
+   "desc": "ファミレスの期間限定フェア",
+   "url": "https://famires.netaful.jp/"
+  },
+  {
+   "name": "ホテルポチ",
+   "desc": "空室ホテルを安い順に検索",
+   "url": "https://hotel.netaful.jp/"
+  },
+  {
+   "name": "温泉宿ポチ",
+   "desc": "温泉地の空室を、すぐ探す",
+   "url": "https://onsen.netaful.jp/"
+  },
+  {
+   "name": "離島宿ポチ",
+   "desc": "島の空室を、すぐ探す",
+   "url": "https://ritou.netaful.jp/"
+  },
+  {
+   "name": "道の駅ポチ",
+   "desc": "道の駅の駐車場と設備",
+   "url": "https://michinoeki.netaful.jp/"
+  },
+  {
+   "name": "新発売ポチ",
+   "desc": "新商品を発売日でまとめて",
+   "url": "https://shinhatsubai.netaful.jp/"
+  },
+  {
+   "name": "ニュースポチ",
+   "desc": "ブログの新着をまとめて",
+   "url": "https://news.netaful.jp/"
+  }
+ ],
+ "policy_url": "",
+ "about": [
+  "吉野家などのチェーンの公式サイトを1日1回チェックして、値引き・クーポン・ポイント・抽選・プレゼント・福袋といったキャンペーンを、期間つきで記録しています。公式サイトはキャンペーンが終わるとページを消してしまうことが多いので、いつからいつまで開催されていたかを、あとから確認できるように残しています。",
+  "期間限定の「商品」やフェアそのものは、各ポチサイトと新発売ポチが記録しているので、ここでは扱いません。記録するのは名前・期間・特典の要点・公式ページへのリンクだけで、条件の細部や応募方法は公式ページでご確認ください。"
+ ]
+}
