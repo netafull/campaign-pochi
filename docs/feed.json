@@ -3,8 +3,19 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-09T11:43:40+09:00",
+ "generated": "2026-12-10T07:26:02+09:00",
  "items": [
+  {
+   "id": "campaign:seven-app_dlmnt2612",
+   "title": "【アプリ限定】毎日届く！対象のデルモンテ ピュレフルーツ50円引きクーポン",
+   "url": "https://campaign.netaful.jp/campaigns/seven-app_dlmnt2612.html",
+   "date": "2026-12-10",
+   "note": "12/23まで 50円引き",
+   "brand": "セブン-イレブン",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
   {
    "id": "campaign:yoshinoya-yoshinoyapreca_202611",
    "title": "「吉野家プリカ」ボーナスチャージが通常2％から10％に増額！",
@@ -127,17 +138,6 @@
    "icon": null
   },
   {
-   "id": "campaign:seven-tt2611",
-   "title": "対象のグミを一度に3個買うと、TOMORROW X TOGETHERオリジナルステッカーを1枚プレゼント！",
-   "url": "https://campaign.netaful.jp/campaigns/seven-tt2611.html",
-   "date": "2026-12-09",
-   "note": "12/9まで",
-   "brand": "セブン-イレブン",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
    "id": "campaign:seven-sntt_sweets2612",
    "title": "【島根県・鳥取県限定】【週末限定】対象のスイーツを2個買うと50円引き",
    "url": "https://campaign.netaful.jp/campaigns/seven-sntt_sweets2612.html",
@@ -165,17 +165,6 @@
    "url": "https://campaign.netaful.jp/campaigns/seven-okwr.html",
    "date": "2026-12-09",
    "note": "クーポン",
-   "brand": "セブン-イレブン",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:seven-mcc2611",
-   "title": "対象のダースを一度に3個買うとモンチッチ オリジナルぷっくりシールを1枚プレゼント！",
-   "url": "https://campaign.netaful.jp/campaigns/seven-mcc2611.html",
-   "date": "2026-12-09",
-   "note": "12/9まで",
    "brand": "セブン-イレブン",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
@@ -215,11 +204,22 @@
    "icon": null
   },
   {
-   "id": "campaign:seven-fr_ck2612",
-   "title": "抽選で50名様に「光る！ちいかわ まんまる中華まんライト」が当たる！キャンペーン",
-   "url": "https://campaign.netaful.jp/campaigns/seven-fr_ck2612.html",
+   "id": "campaign:seven-chkn2612",
+   "title": "対象のチキンを一度に2個買うと50円引き！",
+   "url": "https://campaign.netaful.jp/campaigns/seven-chkn2612.html",
    "date": "2026-12-09",
-   "note": "12/9まで 50名様に当たる",
+   "note": "12/10まで 50円引き",
+   "brand": "セブン-イレブン",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
+  {
+   "id": "campaign:seven-burrito2612",
+   "title": "ブリトーセール12月11日から",
+   "url": "https://campaign.netaful.jp/campaigns/seven-burrito2612.html",
+   "date": "2026-12-09",
+   "note": "12/17まで",
    "brand": "セブン-イレブン",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
