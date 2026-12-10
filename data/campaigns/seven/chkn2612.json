@@ -11,6 +11,8 @@
  "source_url": "https://www.sej.co.jp/cmp/?vm=r",
  "first_seen": "2026-12-09",
  "last_seen": "2026-12-10",
- "status": "active",
- "missed_runs": 0
+ "status": "ended",
+ "missed_runs": 0,
+ "ended_basis": "end_date",
+ "ended_on": "2026-12-10"
 }

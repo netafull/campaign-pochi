@@ -3,8 +3,19 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-10T07:26:02+09:00",
+ "generated": "2026-12-11T07:25:53+09:00",
  "items": [
+  {
+   "id": "campaign:seven-kgsm_scb2612",
+   "title": "【鹿児島県限定】4日間連続！セブンカフェベーカリー日替わりスーパーセール",
+   "url": "https://campaign.netaful.jp/campaigns/seven-kgsm_scb2612.html",
+   "date": "2026-12-11",
+   "note": "12/14まで",
+   "brand": "セブン-イレブン",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
   {
    "id": "campaign:seven-app_dlmnt2612",
    "title": "【アプリ限定】毎日届く！対象のデルモンテ ピュレフルーツ50円引きクーポン",
@@ -198,17 +209,6 @@
    "url": "https://campaign.netaful.jp/campaigns/seven-hotdrink2610.html",
    "date": "2026-12-09",
    "note": "2/21まで 50円引き",
-   "brand": "セブン-イレブン",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:seven-chkn2612",
-   "title": "対象のチキンを一度に2個買うと50円引き！",
-   "url": "https://campaign.netaful.jp/campaigns/seven-chkn2612.html",
-   "date": "2026-12-09",
-   "note": "12/10まで 50円引き",
    "brand": "セブン-イレブン",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
