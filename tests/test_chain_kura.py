@@ -204,5 +204,38 @@ class TestCrawlThroughEngine(unittest.TestCase):
         self.assertEqual(g(YEAR_URL), LIST)
 
 
+class TestYearStartListMissing(unittest.TestCase):
+    """1月に今年の一覧が404でも前年分で続行し、それ以外の404は例外のまま。"""
+
+    def _getter(self, missing):
+        def g(url):
+            if url in missing:
+                raise k.NotFoundError(url)
+            if url in (k.YEAR_URL.format(year=2026), k.YEAR_URL.format(year=2027)):
+                return LIST
+            return detail("新メニューを販売します。")
+        return g
+
+    def test_january_this_year_404_continues_with_previous_year(self):
+        r = k.crawl(self._getter({k.YEAR_URL.format(year=2027)}), d("2027-01-05"), {})
+        self.assertGreater(len(r.campaigns) + len(r.excluded), 0)  # 前年分が処理された
+        self.assertFalse(r.complete)  # 404の理由が区別できないので終了判定はしない
+        self.assertIn("404", r.note)
+
+    def test_previous_year_404_still_raises(self):
+        with self.assertRaises(k.NotFoundError):
+            k.crawl(self._getter({k.YEAR_URL.format(year=2026)}), d("2027-01-05"), {})
+
+    def test_non_january_this_year_404_still_raises(self):
+        with self.assertRaises(k.NotFoundError):
+            k.crawl(self._getter({k.YEAR_URL.format(year=2027)}), d("2027-02-05"), {})
+        with self.assertRaises(k.NotFoundError):
+            k.crawl(self._getter({k.YEAR_URL.format(year=2026)}), TODAY, {})
+
+    def test_normal_run_has_no_note(self):
+        r = k.crawl(self._getter(set()), TODAY, {})
+        self.assertEqual(r.note, "")
+
+
 if __name__ == "__main__":
     unittest.main()

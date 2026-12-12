@@ -134,5 +134,48 @@ class TestThroughEngine(unittest.TestCase):
         self.assertEqual(g(t.list_url(2026)), LIST)
 
 
+class TestYearStartListMissing(unittest.TestCase):
+    """年初に今年の一覧が404でも前年分で続行し、それ以外の404は例外のまま。"""
+
+    def _getter(self, missing):
+        def g(url):
+            if url in missing:
+                raise t.NotFoundError(url)
+            if url in (t.list_url(2026), t.list_url(2027)):
+                return LIST
+            return read("cocos-detail-halloween.html")
+        return g
+
+    def test_january_this_year_404_continues_with_previous_year(self):
+        r = t.crawl(self._getter({t.list_url(2027)}), d("2027-01-05"), {})
+        self.assertGreater(len(r.campaigns) + len(r.excluded), 0)  # 前年分が処理された
+        self.assertFalse(r.complete)  # 404の理由が区別できないので終了判定はしない
+        self.assertIn("404", r.note)
+
+    def test_previous_year_404_still_raises(self):
+        with self.assertRaises(t.NotFoundError):
+            t.crawl(self._getter({t.list_url(2026)}), d("2027-01-05"), {})
+
+    def test_both_404_raises(self):
+        with self.assertRaises(t.NotFoundError):
+            t.crawl(self._getter({t.list_url(2026), t.list_url(2027)}), d("2027-01-05"), {})
+
+    def test_non_year_start_this_year_404_still_raises(self):
+        with self.assertRaises(t.NotFoundError):
+            t.crawl(self._getter({t.list_url(2026)}), d("2026-12-09"), {})
+
+    def test_february_is_also_year_start(self):
+        r = t.crawl(self._getter({t.list_url(2027)}), d("2027-02-10"), {})
+        self.assertFalse(r.complete)
+
+    def test_march_this_year_404_still_raises(self):
+        with self.assertRaises(t.NotFoundError):
+            t.crawl(self._getter({t.list_url(2027)}), d("2027-03-01"), {})
+
+    def test_normal_run_has_no_note(self):
+        r = t.crawl(self._getter(set()), TODAY, {})
+        self.assertEqual(r.note, "")
+
+
 if __name__ == "__main__":
     unittest.main()

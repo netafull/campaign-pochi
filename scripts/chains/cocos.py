@@ -28,10 +28,17 @@ from __future__ import annotations
 
 import datetime
 import re
+import sys
 from urllib.parse import urljoin
 
 from campaign_common import (CrawlResult, MEASURE_CATEGORIES, extract_benefit, extract_conditions,
                              html_to_text, infer_category, iso, parse_period)
+
+try:
+    from fetch import NotFoundError
+except ImportError:  # pragma: no cover
+    class NotFoundError(Exception):
+        pass
 
 BASE = "https://www.cocos-jpn.co.jp"
 
@@ -137,9 +144,20 @@ def crawl(getter, today: datetime.date, known: dict | None = None) -> CrawlResul
     known = known or {}
     years = [today.year] + ([today.year - 1] if today.month <= 2 else [])
     entries = []
+    complete, note = True, ""
     for y in years:
-        entries += parse_list(getter(list_url(y)))
-    campaigns, excluded, complete = [], [], True
+        try:
+            entries += parse_list(getter(list_url(y)))
+        except NotFoundError:
+            # 年初(前年の一覧も取る月)に限り、今年の一覧がまだ無い(404)のは正常とみなして前年分で続行する。
+            # 前年の一覧の404や、年初以外の月の404は、URL変更などの異常なので従来どおり例外にする。
+            if y != today.year or len(years) < 2:
+                raise
+            # 404 が「まだ無い」のか「URLが変わった」のか区別できないので、その日は終了判定をしない(安全側)
+            complete = False
+            note = f"今年({y})の一覧が404(年初でまだ無いとみなし、前年分だけで続行。終了判定はしない)"
+            print(f"[warn] cocos: {note}", file=sys.stderr)
+    campaigns, excluded = [], []
     ended_titles = {e["title"] for e in entries if e["status"] == "ended"}
     for e in entries:
         category = infer_category(e["title"])
@@ -172,4 +190,4 @@ def crawl(getter, today: datetime.date, known: dict | None = None) -> CrawlResul
             "official_url": e["url"],
             "source_url": list_url(int(e["id"][:4])),
         })
-    return CrawlResult(complete=complete, campaigns=campaigns, excluded=excluded)
+    return CrawlResult(complete=complete, campaigns=campaigns, excluded=excluded, note=note)
