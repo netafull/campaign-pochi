@@ -3,8 +3,30 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-14T07:26:00+09:00",
+ "generated": "2026-12-15T07:25:56+09:00",
  "items": [
+  {
+   "id": "campaign:seven-milk2612",
+   "title": "牛乳・乳飲料セール12月23日から",
+   "url": "https://campaign.netaful.jp/campaigns/seven-milk2612.html",
+   "date": "2026-12-15",
+   "note": "1/5まで",
+   "brand": "セブン-イレブン",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
+  {
+   "id": "campaign:familymart-famipay-mustbuy_hot-drink_cp",
+   "title": "対象のホット飲料購入で、次回使える割引クーポンもらえる",
+   "url": "https://campaign.netaful.jp/campaigns/familymart-famipay-mustbuy_hot-drink_cp.html",
+   "date": "2026-12-15",
+   "note": "3/1まで",
+   "brand": "ファミリーマート",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
   {
    "id": "campaign:seven-prbr2612",
    "title": "お酒を買うと対象のプレミアムビール50円引きレシートクーポンが当たる！",
@@ -51,22 +73,11 @@
   },
   {
    "id": "campaign:familymart-2612_famipay-stamp_minecraft_cp",
-   "title": "【予告】マインクラフトスタンプ",
+   "title": "マインクラフトスタンプ",
    "url": "https://campaign.netaful.jp/campaigns/familymart-2612_famipay-stamp_minecraft_cp.html",
    "date": "2026-12-12",
    "note": "1/4まで",
    "brand": "ファミリーマート",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:seven-kgsm_scb2612",
-   "title": "【鹿児島県限定】4日間連続！セブンカフェベーカリー日替わりスーパーセール",
-   "url": "https://campaign.netaful.jp/campaigns/seven-kgsm_scb2612.html",
-   "date": "2026-12-11",
-   "note": "12/14まで",
-   "brand": "セブン-イレブン",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
    "icon": null
