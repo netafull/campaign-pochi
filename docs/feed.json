@@ -3,8 +3,41 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-17T07:25:55+09:00",
+ "generated": "2026-12-18T07:25:56+09:00",
  "items": [
+  {
+   "id": "campaign:yoshinoya-ext-c26f823d24",
+   "title": "ロケ割で吉野家 今なら全商品20%OFF！",
+   "url": "https://campaign.netaful.jp/campaigns/yoshinoya-ext-c26f823d24.html",
+   "date": "2026-12-18",
+   "note": "12/27まで 20%OFF",
+   "brand": "吉野家",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
+  {
+   "id": "campaign:seven-fz2612",
+   "title": "対象のチョコレート菓子を一度に2個買うと、FRUITS ZIPPERオリジナルA5クリアファイル1枚プレゼント！",
+   "url": "https://campaign.netaful.jp/campaigns/seven-fz2612.html",
+   "date": "2026-12-18",
+   "note": "12/30まで",
+   "brand": "セブン-イレブン",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
+  {
+   "id": "campaign:cocos-2026-1215-125629",
+   "title": "Uber Eats実施店舗で対象商品30％OFFキャンペーン実施中！",
+   "url": "https://campaign.netaful.jp/campaigns/cocos-2026-1215-125629.html",
+   "date": "2026-12-18",
+   "note": "12/28まで 30%OFF",
+   "brand": "ココス",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
   {
    "id": "campaign:cocos-2026-1216-125629",
    "title": "Uber Eats実施店舗で対象商品30％OFFキャンペーン実施中！",
@@ -56,17 +89,6 @@
    "date": "2026-12-15",
    "note": "3/1まで",
    "brand": "ファミリーマート",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:seven-prbr2612",
-   "title": "お酒を買うと対象のプレミアムビール50円引きレシートクーポンが当たる！",
-   "url": "https://campaign.netaful.jp/campaigns/seven-prbr2612.html",
-   "date": "2026-12-14",
-   "note": "1/10まで 50円引き",
-   "brand": "セブン-イレブン",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
    "icon": null
