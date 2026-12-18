@@ -3,8 +3,30 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-18T07:25:57+09:00",
+ "generated": "2026-12-19T07:26:02+09:00",
  "items": [
+  {
+   "id": "campaign:seven-fckn2609",
+   "title": "期間中に組合せ自由で対象のチキン2個で50円引き！",
+   "url": "https://campaign.netaful.jp/campaigns/seven-fckn2609.html",
+   "date": "2026-12-19",
+   "note": "12/25まで 50円引き",
+   "brand": "セブン-イレブン",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
+  {
+   "id": "campaign:seven-cck2609",
+   "title": "今年のクリスマスはちいかわと一緒に楽しもう！！",
+   "url": "https://campaign.netaful.jp/campaigns/seven-cck2609.html",
+   "date": "2026-12-19",
+   "note": "1/15まで",
+   "brand": "セブン-イレブン",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
   {
    "id": "campaign:yoshinoya-ext-c26f823d24",
    "title": "ロケ割で吉野家 今なら全商品20%OFF！",
@@ -67,28 +89,6 @@
    "date": "2026-12-16",
    "note": "1/29まで",
    "brand": "セブン-イレブン",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:seven-milk2612",
-   "title": "牛乳・乳飲料セール12月23日から",
-   "url": "https://campaign.netaful.jp/campaigns/seven-milk2612.html",
-   "date": "2026-12-15",
-   "note": "1/5まで",
-   "brand": "セブン-イレブン",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:familymart-famipay-mustbuy_hot-drink_cp",
-   "title": "対象のホット飲料購入で、次回使える割引クーポンもらえる",
-   "url": "https://campaign.netaful.jp/campaigns/familymart-famipay-mustbuy_hot-drink_cp.html",
-   "date": "2026-12-15",
-   "note": "3/1まで",
-   "brand": "ファミリーマート",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
    "icon": null
