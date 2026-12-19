@@ -3,7 +3,7 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-19T07:26:02+09:00",
+ "generated": "2026-12-20T07:25:53+09:00",
  "items": [
   {
    "id": "campaign:seven-fckn2609",
@@ -67,28 +67,6 @@
    "date": "2026-12-17",
    "note": "12/28まで 30%OFF",
    "brand": "ココス",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:tullys-2026-12-1118get-line",
-   "title": "スタンプを集めて特典をGETしよう！ ホリデーLINEスタンプカード",
-   "url": "https://campaign.netaful.jp/campaigns/tullys-2026-12-1118get-line.html",
-   "date": "2026-12-16",
-   "note": "12/25まで",
-   "brand": "タリーズ",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:seven-scki2612",
-   "title": "新しくなったキリン 一番搾りを一度に2本買うと、サッカー日本代表コラボステッカーを1枚プレゼント！",
-   "url": "https://campaign.netaful.jp/campaigns/seven-scki2612.html",
-   "date": "2026-12-16",
-   "note": "1/29まで",
-   "brand": "セブン-イレブン",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
    "icon": null
