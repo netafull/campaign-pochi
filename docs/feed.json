@@ -3,7 +3,7 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-20T07:25:53+09:00",
+ "generated": "2026-12-21T07:25:53+09:00",
  "items": [
   {
    "id": "campaign:seven-fckn2609",
@@ -54,17 +54,6 @@
    "title": "Uber Eats実施店舗で対象商品30％OFFキャンペーン実施中！",
    "url": "https://campaign.netaful.jp/campaigns/cocos-2026-1215-125629.html",
    "date": "2026-12-18",
-   "note": "12/28まで 30%OFF",
-   "brand": "ココス",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:cocos-2026-1216-125629",
-   "title": "Uber Eats実施店舗で対象商品30％OFFキャンペーン実施中！",
-   "url": "https://campaign.netaful.jp/campaigns/cocos-2026-1216-125629.html",
-   "date": "2026-12-17",
    "note": "12/28まで 30%OFF",
    "brand": "ココス",
    "source": "campaign",
