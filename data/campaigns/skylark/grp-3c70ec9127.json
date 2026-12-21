@@ -27,6 +27,8 @@
  ],
  "first_seen": "2026-12-09",
  "last_seen": "2026-12-21",
- "status": "active",
- "missed_runs": 0
+ "status": "ended",
+ "missed_runs": 0,
+ "ended_basis": "end_date",
+ "ended_on": "2026-12-21"
 }

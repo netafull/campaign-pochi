@@ -3,8 +3,30 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-21T07:25:54+09:00",
+ "generated": "2026-12-22T07:25:51+09:00",
  "items": [
+  {
+   "id": "campaign:yoshinoya-winterparty_coupon_202612",
+   "title": "【テイクアウト限定】「牛皿ファミリーパック＋から揚げ9個入」が300円引き！公式アプリ限定クーポン配信中！",
+   "url": "https://campaign.netaful.jp/campaigns/yoshinoya-winterparty_coupon_202612.html",
+   "date": "2026-12-22",
+   "note": "12/27まで 300円引き",
+   "brand": "吉野家",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
+  {
+   "id": "campaign:yoshinoya-otoshidama_coupon_202612",
+   "title": "笑う角煮は福来たる！【公式アプリ限定お年玉クーポン】「厚切り豚角煮定食」100円引き！",
+   "url": "https://campaign.netaful.jp/campaigns/yoshinoya-otoshidama_coupon_202612.html",
+   "date": "2026-12-22",
+   "note": "1/8まで 100円引き",
+   "brand": "吉野家",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
   {
    "id": "campaign:seven-fckn2609",
    "title": "期間中に組合せ自由で対象のチキン2個で50円引き！",
@@ -23,39 +45,6 @@
    "date": "2026-12-19",
    "note": "1/15まで",
    "brand": "セブン-イレブン",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:yoshinoya-ext-c26f823d24",
-   "title": "ロケ割で吉野家 今なら全商品20%OFF！",
-   "url": "https://campaign.netaful.jp/campaigns/yoshinoya-ext-c26f823d24.html",
-   "date": "2026-12-18",
-   "note": "12/27まで 20%OFF",
-   "brand": "吉野家",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:seven-fz2612",
-   "title": "対象のチョコレート菓子を一度に2個買うと、FRUITS ZIPPERオリジナルA5クリアファイル1枚プレゼント！",
-   "url": "https://campaign.netaful.jp/campaigns/seven-fz2612.html",
-   "date": "2026-12-18",
-   "note": "12/30まで",
-   "brand": "セブン-イレブン",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:cocos-2026-1215-125629",
-   "title": "Uber Eats実施店舗で対象商品30％OFFキャンペーン実施中！",
-   "url": "https://campaign.netaful.jp/campaigns/cocos-2026-1215-125629.html",
-   "date": "2026-12-18",
-   "note": "12/28まで 30%OFF",
-   "brand": "ココス",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
    "icon": null
