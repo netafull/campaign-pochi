@@ -3,7 +3,7 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-22T07:25:52+09:00",
+ "generated": "2026-12-23T07:25:51+09:00",
  "items": [
   {
    "id": "campaign:yoshinoya-winterparty_coupon_202612",
@@ -23,28 +23,6 @@
    "date": "2026-12-22",
    "note": "1/8まで 100円引き",
    "brand": "吉野家",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:seven-fckn2609",
-   "title": "期間中に組合せ自由で対象のチキン2個で50円引き！",
-   "url": "https://campaign.netaful.jp/campaigns/seven-fckn2609.html",
-   "date": "2026-12-19",
-   "note": "12/25まで 50円引き",
-   "brand": "セブン-イレブン",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:seven-cck2609",
-   "title": "今年のクリスマスはちいかわと一緒に楽しもう！！",
-   "url": "https://campaign.netaful.jp/campaigns/seven-cck2609.html",
-   "date": "2026-12-19",
-   "note": "1/15まで",
-   "brand": "セブン-イレブン",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
    "icon": null
