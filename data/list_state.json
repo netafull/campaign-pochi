@@ -1,38 +1,38 @@
 {
  "cocos": {
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "count": 4
  },
  "dennys": {
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "count": 1
  },
  "familymart": {
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "count": 12
  },
  "joyfull": {
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "count": 1
  },
  "kura": {
-  "checked_at": "2026-12-23",
-  "count": 5
+  "checked_at": "2026-12-24",
+  "count": 6
  },
  "seven": {
-  "checked_at": "2026-12-23",
-  "count": 15
+  "checked_at": "2026-12-24",
+  "count": 14
  },
  "skylark": {
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "count": 1
  },
  "tullys": {
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-24",
   "count": 4
  },
  "yoshinoya": {
-  "checked_at": "2026-12-23",
-  "count": 9
+  "checked_at": "2026-12-24",
+  "count": 10
  }
 }
