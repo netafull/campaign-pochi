@@ -3,8 +3,19 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-24T07:26:04+09:00",
+ "generated": "2026-12-25T07:25:54+09:00",
  "items": [
+  {
+   "id": "campaign:familymart-2612_famipay-game_coupon_cp",
+   "title": "【予告】【ファミマのアプリ ファミペイ限定】期間中、毎日先着45,000枚限定！「ファミマの無限クリーム」対象商品80円引きクーポン配信！",
+   "url": "https://campaign.netaful.jp/campaigns/familymart-2612_famipay-game_coupon_cp.html",
+   "date": "2026-12-25",
+   "note": "1/11まで 80円引き",
+   "brand": "ファミリーマート",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
   {
    "id": "campaign:yoshinoya-unaginobori_202612",
    "title": "2027年を“うなぎのぼり”の1年に！ 2,027円分の吉野家プリカが当たる『うなぎのぼり祭』開催！",
