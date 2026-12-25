@@ -3,11 +3,44 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-25T07:25:55+09:00",
+ "generated": "2026-12-26T07:26:07+09:00",
  "items": [
   {
+   "id": "campaign:seven-scsb2612",
+   "title": "対象のセブンカフェ セレクトブレンドが30円引き！",
+   "url": "https://campaign.netaful.jp/campaigns/seven-scsb2612.html",
+   "date": "2026-12-26",
+   "note": "12/31まで 30円引き",
+   "brand": "セブン-イレブン",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
+  {
+   "id": "campaign:seven-htym2612",
+   "title": "【新年祭・初夢福】セブンイレブン新年祭 初夢福シリアルキャンペーン",
+   "url": "https://campaign.netaful.jp/campaigns/seven-htym2612.html",
+   "date": "2026-12-26",
+   "note": "1/2まで",
+   "brand": "セブン-イレブン",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
+  {
+   "id": "campaign:joyfull-133",
+   "title": "【ジョイフル公式アプリ】来店スタンプ2倍キャンペーン",
+   "url": "https://campaign.netaful.jp/campaigns/joyfull-133.html",
+   "date": "2026-12-26",
+   "note": "1/5まで 2倍",
+   "brand": "ジョイフル",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
+  {
    "id": "campaign:familymart-2612_famipay-game_coupon_cp",
-   "title": "【予告】【ファミマのアプリ ファミペイ限定】期間中、毎日先着45,000枚限定！「ファミマの無限クリーム」対象商品80円引きクーポン配信！",
+   "title": "【ファミマのアプリ ファミペイ限定】期間中、毎日先着45,000枚限定！「ファミマの無限クリーム」対象商品80円引きクーポン配信！",
    "url": "https://campaign.netaful.jp/campaigns/familymart-2612_famipay-game_coupon_cp.html",
    "date": "2026-12-25",
    "note": "1/11まで 80円引き",
@@ -34,28 +67,6 @@
    "date": "2026-12-24",
    "note": "2/3まで",
    "brand": "くら寿司",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:yoshinoya-winterparty_coupon_202612",
-   "title": "【テイクアウト限定】「牛皿ファミリーパック＋から揚げ9個入」が300円引き！公式アプリ限定クーポン配信中！",
-   "url": "https://campaign.netaful.jp/campaigns/yoshinoya-winterparty_coupon_202612.html",
-   "date": "2026-12-22",
-   "note": "12/27まで 300円引き",
-   "brand": "吉野家",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:yoshinoya-otoshidama_coupon_202612",
-   "title": "笑う角煮は福来たる！【公式アプリ限定お年玉クーポン】「厚切り豚角煮定食」100円引き！",
-   "url": "https://campaign.netaful.jp/campaigns/yoshinoya-otoshidama_coupon_202612.html",
-   "date": "2026-12-22",
-   "note": "1/8まで 100円引き",
-   "brand": "吉野家",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
    "icon": null
