@@ -1,9 +1,18 @@
 {
+ "_health": {
+  "mcdonalds": {
+   "days": 1,
+   "last_date": "2026-12-28"
+  }
+ },
  "cocos": {},
  "dennys": {},
  "familymart": {},
  "joyfull": {},
+ "kfc": {},
  "kura": {},
+ "lawson": {},
+ "mcdonalds": {},
  "seven": {},
  "skylark": {},
  "tullys": {},

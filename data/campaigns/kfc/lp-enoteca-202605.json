@@ -1,0 +1,16 @@
+{
+ "id": "lp-enoteca-202605",
+ "chain": "kfc",
+ "title": "【ENOTECA】オンライン割引クーポンプレゼント",
+ "category": "クーポン",
+ "start_date": "2026-05-01",
+ "end_date": "2026-12-31",
+ "benefit": null,
+ "conditions_note": null,
+ "official_url": "https://www.kfc.co.jp/lp/enoteca",
+ "source_url": "https://www.kfc.co.jp/campaigns",
+ "first_seen": "2026-12-28",
+ "last_seen": "2026-12-28",
+ "status": "active",
+ "missed_runs": 0
+}
