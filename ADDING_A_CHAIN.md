@@ -84,6 +84,7 @@ def crawl(getter, today):   # today は datetime.date（日本時間）
 | 25 | lawson | `#283593` | `#9FA8DA` |
 | 30 | yoshinoya | `#B85C00` | `#FFA726` |
 | 35 | kfc | `#BF360C` | `#FF8A65` |
+| 38 | mcdonalds | `#C8102E` | `#FFC72C` |
 | 40 | tullys | `#8D6E63` | `#D7A98B` |
 | 50 | dennys | `#6A1B9A` | `#CE93D8` |
 | 60 | cocos | `#AD1457` | `#F48FB1` |
