@@ -81,7 +81,9 @@ def crawl(getter, today):   # today は datetime.date（日本時間）
 |---|---|---|---|
 | 10 | seven | `#2E7D32` | `#81C784` |
 | 20 | familymart | `#0277BD` | `#4FC3F7` |
+| 25 | lawson | `#283593` | `#9FA8DA` |
 | 30 | yoshinoya | `#B85C00` | `#FFA726` |
+| 35 | kfc | `#BF360C` | `#FF8A65` |
 | 40 | tullys | `#8D6E63` | `#D7A98B` |
 | 50 | dennys | `#6A1B9A` | `#CE93D8` |
 | 60 | cocos | `#AD1457` | `#F48FB1` |
