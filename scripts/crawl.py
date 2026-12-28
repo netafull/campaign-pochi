@@ -26,6 +26,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.parse
 import urllib.robotparser
 from pathlib import Path
@@ -434,6 +435,38 @@ def create_record(c: dict, today: str) -> dict:
     return rec
 
 
+def _same_campaign_key(c: dict):
+    """公式がURLだけを付け替えたかを見る鍵(タイトルと期間)。期間が全く無いものは区別できないので None。"""
+    if not (c.get("start_date") or c.get("end_date")):
+        return None
+    return (unicodedata.normalize("NFKC", c["title"]), c.get("start_date"), c.get("end_date"))
+
+
+def merge_moved(records: list[dict], items: dict[str, dict]) -> dict[str, dict]:
+    """公式が同じ施策のURL(=id)を付け替えたとき、別の施策にせず、既存レコードのidに読み替えて返す。
+    既存レコードと、タイトル・開始日・終了日がすべて同じで、元のidが今日の一覧に無いときだけ。両方が一覧に
+    載っているものは、公式が別の施策として出しているとみなしてまとめない。読み替えたidはレコードの aliases に残す。"""
+    known_ids = {r["id"] for r in records}
+    alias = {a: r["id"] for r in records for a in r.get("aliases") or []}
+    movable: dict[tuple, str] = {}
+    for r in sorted(records, key=lambda r: r.get("last_seen") or ""):  # 複数あれば最後に見た記録を使う
+        key = _same_campaign_key(r)
+        if key and r["id"] not in items:
+            movable[key] = r["id"]
+    out = {cid: c for cid, c in items.items() if cid in known_ids}
+    for cid, c in items.items():
+        if cid in known_ids:
+            continue
+        to = alias.get(cid) or movable.get(_same_campaign_key(c))
+        if to is None:
+            out[cid] = c
+        elif to not in out:
+            out[to] = {**c, "id": to, "aliases": [cid]}
+        elif cid not in alias:
+            out[cid] = c  # 同じ記録に2つは読み替えない
+    return out
+
+
 def refresh_record(rec: dict, c: dict, today: str) -> None:
     """既存レコードに、一覧の最新の値を反映する。取れなかった(None)項目は前の値を残す。"""
     for f in ("title", "category", "official_url", "source_url"):
@@ -448,6 +481,8 @@ def refresh_record(rec: dict, c: dict, today: str) -> None:
             rec[f] = c[f]
     if c.get("brands"):
         rec["brands"] = c["brands"]
+    if c.get("aliases"):
+        rec["aliases"] = sorted(set(rec.get("aliases") or []) | set(c["aliases"]))
     rec["last_seen"] = today
     rec["missed_runs"] = 0
     rec.pop("last_miss_date", None)
@@ -524,7 +559,9 @@ def run_chain(store: Store, mod, fetcher, today: datetime.date, pending: dict, s
     pending.setdefault(chain, {})
     today_s = today.isoformat()
     try:
-        known = {r["id"]: r for r in store.load_chain(chain)}
+        records = store.load_chain(chain)
+        known = {a: r for r in records for a in r.get("aliases") or []}  # 付け替え後のidでも記録済みと分かるように
+        known.update({r["id"]: r for r in records})
         result = coerce_result(_call_crawl(mod, fetcher, today, known), chain)
         items: dict[str, dict] = {}
         for raw in result.campaigns:
@@ -533,6 +570,7 @@ def run_chain(store: Store, mod, fetcher, today: datetime.date, pending: dict, s
                 print(f"[warn] {chain}: id が重複しています(最初の1件を使う): {c['id']}", file=sys.stderr)
                 continue
             items[c["id"]] = c
+        items = merge_moved(records, items)
     except BlockedError as e:
         st["blocked"] = True
         print(f"[blocked] {chain}: {e}", file=sys.stderr)
