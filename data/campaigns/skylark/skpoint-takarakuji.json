@@ -1,0 +1,16 @@
+{
+ "id": "skpoint-takarakuji",
+ "chain": "skylark",
+ "title": "すかいらーく年末宝くじキャンペーン",
+ "category": "抽選・プレゼント",
+ "start_date": null,
+ "end_date": "2026-12-30",
+ "benefit": null,
+ "conditions_note": null,
+ "official_url": "https://www.skylark.co.jp/skpoint/campaign/takarakuji.html",
+ "source_url": "https://www.skylark.co.jp/skpoint/campaign/",
+ "first_seen": "2026-12-29",
+ "last_seen": "2026-12-29",
+ "status": "active",
+ "missed_runs": 0
+}

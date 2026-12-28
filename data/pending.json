@@ -1,8 +1,12 @@
 {
  "_health": {
   "mcdonalds": {
+   "days": 2,
+   "last_date": "2026-12-29"
+  },
+  "seven": {
    "days": 1,
-   "last_date": "2026-12-28"
+   "last_date": "2026-12-29"
   }
  },
  "cocos": {},

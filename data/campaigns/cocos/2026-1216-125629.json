@@ -10,10 +10,12 @@
  "official_url": "https://www.cocos-jpn.co.jp/news/2026/campaign/1215-125629.html",
  "source_url": "https://www.cocos-jpn.co.jp/news/2026/campaign/",
  "first_seen": "2026-12-17",
- "last_seen": "2026-12-28",
- "status": "active",
+ "last_seen": "2026-12-29",
+ "status": "ended",
  "missed_runs": 0,
  "aliases": [
   "2026-1215-125629"
- ]
+ ],
+ "ended_basis": "end_date",
+ "ended_on": "2026-12-28"
 }

@@ -3,8 +3,41 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-28T09:27:28+09:00",
+ "generated": "2026-12-29T07:28:21+09:00",
  "items": [
+  {
+   "id": "campaign:skylark-skpoint-takarakuji",
+   "title": "すかいらーく年末宝くじキャンペーン",
+   "url": "https://campaign.netaful.jp/campaigns/skylark-skpoint-takarakuji.html",
+   "date": "2026-12-29",
+   "note": "12/30まで",
+   "brand": "すかいらーく",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
+  {
+   "id": "campaign:seven-chukaman2701",
+   "title": "中華まん（全品） を一度に2個買うと60円引き",
+   "url": "https://campaign.netaful.jp/campaigns/seven-chukaman2701.html",
+   "date": "2026-12-29",
+   "note": "1/11まで 60円引き",
+   "brand": "セブン-イレブン",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
+  {
+   "id": "campaign:mcdonalds-special-lb-2027-fgvi2-202611",
+   "title": "マクドナルドの福袋®2027",
+   "url": "https://campaign.netaful.jp/campaigns/mcdonalds-special-lb-2027-fgvi2-202611.html",
+   "date": "2026-12-29",
+   "note": "1/9まで",
+   "brand": "マクドナルド",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
   {
    "id": "campaign:seven-hgd2612",
    "title": "【新年祭・ご褒美福】対象のハーゲンダッツを2個買うと100円引き",
@@ -33,17 +66,6 @@
    "url": "https://campaign.netaful.jp/campaigns/mcdonalds-rewards-ngtcsn-202612.html",
    "date": "2026-12-28",
    "note": "1/15まで 500名様に当たる",
-   "brand": "マクドナルド",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:mcdonalds-cmp-shakashaka-potato-cmp02-202612",
-   "title": "リプライで当たる！「超ハピ年末年始ハッピーターンシャカポテ」キャンペーン",
-   "url": "https://campaign.netaful.jp/campaigns/mcdonalds-cmp-shakashaka-potato-cmp02-202612.html",
-   "date": "2026-12-28",
-   "note": "12/28まで",
    "brand": "マクドナルド",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
@@ -127,17 +149,6 @@
    "icon": null
   },
   {
-   "id": "campaign:lawson-app-1535094",
-   "title": "「ハピろー！ポイントチャレンジ」対象期間中に最大1,000ポイントが当たるチャンス！",
-   "url": "https://campaign.netaful.jp/campaigns/lawson-app-1535094.html",
-   "date": "2026-12-28",
-   "note": "12/28まで",
-   "brand": "ローソン",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
    "id": "campaign:lawson-app-1534199",
    "title": "ハーゲンダッツ200円引クーポンが抽選でもらえるキャンペーン！",
    "url": "https://campaign.netaful.jp/campaigns/lawson-app-1534199.html",
@@ -199,17 +210,6 @@
    "date": "2026-12-26",
    "note": "1/5まで 2倍",
    "brand": "ジョイフル",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:familymart-2612_famipay-game_coupon_cp",
-   "title": "【ファミマのアプリ ファミペイ限定】期間中、毎日先着45,000枚限定！「ファミマの無限クリーム」対象商品80円引きクーポン配信！",
-   "url": "https://campaign.netaful.jp/campaigns/familymart-2612_famipay-game_coupon_cp.html",
-   "date": "2026-12-25",
-   "note": "1/11まで 80円引き",
-   "brand": "ファミリーマート",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
    "icon": null
