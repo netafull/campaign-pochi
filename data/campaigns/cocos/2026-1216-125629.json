@@ -7,10 +7,13 @@
  "end_date": "2026-12-28",
  "benefit": "30%OFF",
  "conditions_note": null,
- "official_url": "https://www.cocos-jpn.co.jp/news/2026/campaign/1216-125629.html",
+ "official_url": "https://www.cocos-jpn.co.jp/news/2026/campaign/1215-125629.html",
  "source_url": "https://www.cocos-jpn.co.jp/news/2026/campaign/",
  "first_seen": "2026-12-17",
- "last_seen": "2026-12-17",
+ "last_seen": "2026-12-28",
  "status": "active",
- "missed_runs": 0
+ "missed_runs": 0,
+ "aliases": [
+  "2026-1215-125629"
+ ]
 }

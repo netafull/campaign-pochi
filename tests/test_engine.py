@@ -50,6 +50,65 @@ class TestNewAndRefresh(unittest.TestCase):
                 self.assertEqual(s.load_chain("fake"), [])
 
 
+class TestMovedUrl(unittest.TestCase):
+    """公式が同じ施策のURLだけを付け替えたとき、1つの記録のまま続ける。"""
+
+    def _run(self, s, mod, day, *items):
+        mod.items = list(items)
+        return run_day(s, mod, day)
+
+    def _ids(self, s):
+        return [r["id"] for r in s.load_chain("fake")]
+
+    def test_moved_url_keeps_one_record(self):
+        a = camp("1216-125629", start="2026-12-15", end="2026-12-28")
+        b = camp("1215-125629", start="2026-12-15", end="2026-12-28")
+        with TempStore() as s:
+            mod = fake_chain()
+            self._run(s, mod, "2026-12-17", a)
+            for day in ("2026-12-18", "2026-12-19"):  # 2日目以降も aliases で同じ記録に当たる
+                st = self._run(s, mod, day, b)
+                self.assertEqual(st["new_campaigns"], 0)
+            self.assertEqual(self._ids(s), ["1216-125629"])
+            r = s.load("fake", "1216-125629")
+            self.assertEqual((r["first_seen"], r["last_seen"], r["aliases"]), ("2026-12-17", "2026-12-19", ["1215-125629"]))
+            self.assertTrue(r["official_url"].endswith("/1215-125629/"))
+            self._run(s, mod, "2026-12-29", b)
+            self.assertEqual(s.load("fake", "1216-125629")["status"], "ended")
+
+    def test_known_has_the_new_id(self):
+        seen = []
+        with TempStore() as s:
+            mod = fake_chain()
+            self._run(s, mod, "2026-12-17", camp("a", start="2026-12-15"))
+            self._run(s, mod, "2026-12-18", camp("b", start="2026-12-15"))
+            plain = mod.crawl
+            mod.crawl = lambda getter, today, known=None: (seen.append(set(known)), plain(getter, today))[1]
+            self._run(s, mod, "2026-12-19", camp("b", start="2026-12-15"))
+        self.assertEqual(seen, [{"a", "b"}])  # 詳細を毎日取り直さない
+
+    def test_not_merged(self):
+        a = camp("a", start="2026-12-15", end="2026-12-28")
+        cases = {
+            "期間が違う": [camp("b", start="2026-12-29", end="2027-01-11")],
+            "タイトルが違う": [camp("b", title="別のクーポン配信", start="2026-12-15", end="2026-12-28")],
+            "両方が一覧にある": [a, camp("b", start="2026-12-15", end="2026-12-28")],
+        }
+        for name, items in cases.items():
+            with self.subTest(name), TempStore() as s:
+                mod = fake_chain()
+                self._run(s, mod, "2026-12-17", a)
+                self._run(s, mod, "2026-12-18", *items)
+                self.assertEqual(self._ids(s), ["a", "b"])
+
+    def test_no_period_is_not_merged(self):
+        with TempStore() as s:
+            mod = fake_chain()
+            self._run(s, mod, "2026-12-17", camp("a"))
+            self._run(s, mod, "2026-12-18", camp("b"))
+            self.assertEqual(self._ids(s), ["a", "b"])
+
+
 class TestEndDate(unittest.TestCase):
     def test_ended_by_end_date_even_while_listed(self):
         with TempStore() as s:

@@ -7,12 +7,15 @@
  "end_date": "2026-12-25",
  "benefit": null,
  "conditions_note": null,
- "official_url": "https://www.tullys.co.jp/campaign/2026/10/1118get-line.html",
+ "official_url": "https://www.tullys.co.jp/campaign/2026/12/1118get-line.html",
  "source_url": "https://www.tullys.co.jp/campaign/",
  "first_seen": "2026-12-09",
- "last_seen": "2026-12-15",
+ "last_seen": "2026-12-28",
  "status": "ended",
  "missed_runs": 0,
  "ended_basis": "end_date",
- "ended_on": "2026-12-25"
+ "ended_on": "2026-12-25",
+ "aliases": [
+  "2026-12-1118get-line"
+ ]
 }
