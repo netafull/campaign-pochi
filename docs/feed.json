@@ -3,8 +3,41 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-29T07:28:22+09:00",
+ "generated": "2026-12-30T07:28:00+09:00",
  "items": [
+  {
+   "id": "campaign:mcdonalds-rewards-fryminitable-202612",
+   "title": "合計5,000名様に当たる！マックフライポテト 折りたたみミニテーブル＋全員もらえるスマートフォン壁紙",
+   "url": "https://campaign.netaful.jp/campaigns/mcdonalds-rewards-fryminitable-202612.html",
+   "date": "2026-12-30",
+   "note": "1/5まで 5,000名様に当たる",
+   "brand": "マクドナルド",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
+  {
+   "id": "campaign:mcdonalds-rewards-ayugoodsall-202612",
+   "title": "浜崎あゆみコラボグッズ全部入りセット応募 抽選で300名様に当たる！+全員もらえるデジタルコンテンツ",
+   "url": "https://campaign.netaful.jp/campaigns/mcdonalds-rewards-ayugoodsall-202612.html",
+   "date": "2026-12-30",
+   "note": "1/7まで 300名様に当たる",
+   "brand": "マクドナルド",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
+  {
+   "id": "campaign:joyfull-127",
+   "title": "【ジョイフル公式アプリ】来店ガチャキャンペーン（2026年12月29日～2027年1月4日）",
+   "url": "https://campaign.netaful.jp/campaigns/joyfull-127.html",
+   "date": "2026-12-30",
+   "note": "1/4まで",
+   "brand": "ジョイフル",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
   {
    "id": "campaign:skylark-skpoint-takarakuji",
    "title": "すかいらーく年末宝くじキャンペーン",
@@ -177,39 +210,6 @@
    "date": "2026-12-28",
    "note": "12/31まで",
    "brand": "ケンタッキー",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:seven-scsb2612",
-   "title": "対象のセブンカフェ セレクトブレンドが30円引き！",
-   "url": "https://campaign.netaful.jp/campaigns/seven-scsb2612.html",
-   "date": "2026-12-26",
-   "note": "12/31まで 30円引き",
-   "brand": "セブン-イレブン",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:seven-htym2612",
-   "title": "【新年祭・初夢福】セブンイレブン新年祭 初夢福シリアルキャンペーン",
-   "url": "https://campaign.netaful.jp/campaigns/seven-htym2612.html",
-   "date": "2026-12-26",
-   "note": "1/2まで",
-   "brand": "セブン-イレブン",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:joyfull-133",
-   "title": "【ジョイフル公式アプリ】来店スタンプ2倍キャンペーン",
-   "url": "https://campaign.netaful.jp/campaigns/joyfull-133.html",
-   "date": "2026-12-26",
-   "note": "1/5まで 2倍",
-   "brand": "ジョイフル",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
    "icon": null
