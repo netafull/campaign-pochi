@@ -30,6 +30,7 @@ from __future__ import annotations
 import datetime
 import html
 import re
+import sys
 
 from campaign_common import (CrawlResult, MEASURE_CATEGORIES, extract_benefit, extract_conditions,
                              html_to_text, infer_category, iso, parse_date, parse_period)
@@ -241,6 +242,12 @@ def build_one(entry: dict, detail: dict) -> dict:
 _KEEP = ("id", "title", "category", "start_date", "end_date", "benefit", "conditions_note", "official_url", "source_url")
 
 
+def _skip(excluded: list[dict], entry: dict, reason: str) -> None:
+    """complete=False にする1件を記録し、どの施策かをログに出す(除外の一覧はログに先頭の数件しか出ないため)。"""
+    excluded.append({"title": entry["title"], "reason": reason})
+    print(f"[warn] seven: {reason}: {entry['title']} ({BASE}{entry['href']})", file=sys.stderr)
+
+
 def crawl(getter, today: datetime.date, known: dict | None = None) -> CrawlResult:
     known = known or {}
     entries = parse_list(getter(LIST_URL))
@@ -257,18 +264,18 @@ def crawl(getter, today: datetime.date, known: dict | None = None) -> CrawlResul
             continue
         if budget <= 0:
             complete = False
-            excluded.append({"title": e["title"], "reason": "この回の詳細の取得上限に達した(次回に回す)"})
+            _skip(excluded, e, "この回の詳細の取得上限に達した(次回に回す)")
             continue
         budget -= 1
         try:
             detail = parse_detail(getter(BASE + e["href"]), today)
         except NotFoundError:
             complete = False
-            excluded.append({"title": e["title"], "reason": "詳細ページが404"})
+            _skip(excluded, e, "詳細ページが404")
             continue
         if detail["start"] is None and detail["end"] is None:
             complete = False  # 期間が不明な項目がある回は終了判定をしない
-            excluded.append({"title": e["title"], "reason": "詳細に期間が読めない"})
+            _skip(excluded, e, "詳細に期間が読めない")
             continue
         campaigns.append(build_one(e, detail))
     return CrawlResult(complete=complete, campaigns=campaigns, excluded=excluded)
