@@ -1,4 +1,6 @@
 """セブン-イレブンのパーサのテスト(fixture は 2026-12-09 に取得した一覧1枚+詳細19枚。ネットワーク不使用)。"""
+import contextlib
+import io
 import unittest
 
 import helpers
@@ -196,8 +198,11 @@ class TestCrawl(unittest.TestCase):
             if url.endswith("/chkn2612.html"):
                 raise NotFoundError(url)
             return base(url)
-        r = self.run_crawl(getter=getter)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            r = self.run_crawl(getter=getter)
         self.assertFalse(r.complete)
+        self.assertRegex(err.getvalue(), r"\[warn\] seven: 詳細ページが404: .+ \(https://www\.sej\.co\.jp/cmp/chkn2612\.html\)")
         self.assertEqual(len(r.campaigns), 18)
         self.assertTrue(any(x["reason"] == "詳細ページが404" for x in r.excluded))
 
@@ -208,8 +213,12 @@ class TestCrawl(unittest.TestCase):
             if url.endswith("/chkn2612.html"):
                 return "<html><title>x｜セブン‐イレブン</title><body>期間なし</body></html>"
             return base(url)
-        r = self.run_crawl(getter=getter)
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            r = self.run_crawl(getter=getter)
         self.assertFalse(r.complete)
+        self.assertIn("[warn] seven: 詳細に期間が読めない: ", err.getvalue())
+        self.assertIn("/cmp/chkn2612.html", err.getvalue())
         self.assertTrue(any("期間が読めない" in x["reason"] for x in r.excluded))
 
     def test_request_budget_is_respected(self):
