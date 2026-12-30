@@ -3,7 +3,7 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2026-12-30T07:28:01+09:00",
+ "generated": "2026-12-31T07:27:23+09:00",
  "items": [
   {
    "id": "campaign:mcdonalds-rewards-fryminitable-202612",
@@ -34,17 +34,6 @@
    "date": "2026-12-30",
    "note": "1/4まで",
    "brand": "ジョイフル",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:skylark-skpoint-takarakuji",
-   "title": "すかいらーく年末宝くじキャンペーン",
-   "url": "https://campaign.netaful.jp/campaigns/skylark-skpoint-takarakuji.html",
-   "date": "2026-12-29",
-   "note": "12/30まで",
-   "brand": "すかいらーく",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
    "icon": null
