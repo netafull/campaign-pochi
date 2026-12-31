@@ -4,31 +4,31 @@
   "count": 3
  },
  "dennys": {
-  "checked_at": "2026-12-31",
+  "checked_at": "2027-01-01",
   "count": 1
  },
  "familymart": {
-  "checked_at": "2026-12-31",
+  "checked_at": "2027-01-01",
   "count": 11
  },
  "joyfull": {
-  "checked_at": "2026-12-31",
+  "checked_at": "2027-01-01",
   "count": 3
  },
  "kfc": {
-  "checked_at": "2026-12-31",
-  "count": 1
+  "checked_at": "2027-01-01",
+  "count": 0
  },
  "kura": {
   "checked_at": "2026-12-31",
   "count": 6
  },
  "lawson": {
-  "checked_at": "2026-12-31",
+  "checked_at": "2027-01-01",
   "count": 8
  },
  "mcdonalds": {
-  "checked_at": "2026-12-31",
+  "checked_at": "2027-01-01",
   "count": 19
  },
  "seven": {
@@ -36,15 +36,15 @@
   "count": 16
  },
  "skylark": {
-  "checked_at": "2026-12-31",
+  "checked_at": "2027-01-01",
   "count": 1
  },
  "tullys": {
-  "checked_at": "2026-12-31",
+  "checked_at": "2027-01-01",
   "count": 3
  },
  "yoshinoya": {
-  "checked_at": "2026-12-31",
-  "count": 6
+  "checked_at": "2027-01-01",
+  "count": 5
  }
 }
