@@ -3,8 +3,19 @@
  "site": "campaign",
  "site_name": "キャンペーンポチ",
  "site_url": "https://campaign.netaful.jp/",
- "generated": "2027-01-01T07:27:20+09:00",
+ "generated": "2027-01-02T07:27:25+09:00",
  "items": [
+  {
+   "id": "campaign:seven-tv_line2701",
+   "title": "芸能人格付けチェック スペシャルキャンペーン",
+   "url": "https://campaign.netaful.jp/campaigns/seven-tv_line2701.html",
+   "date": "2027-01-02",
+   "note": "1/14まで",
+   "brand": "セブン-イレブン",
+   "source": "campaign",
+   "source_name": "キャンペーンポチ",
+   "icon": null
+  },
   {
    "id": "campaign:seven-mcm2701",
    "title": "【新年祭・開運福】 対象商品を買うと、揚げ物・中華まん・セブンカフェベーカリー値引きクーポンが必ず当たる！",
@@ -67,28 +78,6 @@
    "date": "2026-12-30",
    "note": "1/4まで",
    "brand": "ジョイフル",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:seven-chukaman2701",
-   "title": "中華まん（全品） を一度に2個買うと60円引き",
-   "url": "https://campaign.netaful.jp/campaigns/seven-chukaman2701.html",
-   "date": "2026-12-29",
-   "note": "1/11まで 60円引き",
-   "brand": "セブン-イレブン",
-   "source": "campaign",
-   "source_name": "キャンペーンポチ",
-   "icon": null
-  },
-  {
-   "id": "campaign:mcdonalds-special-lb-2027-fgvi2-202611",
-   "title": "マクドナルドの福袋®2027",
-   "url": "https://campaign.netaful.jp/campaigns/mcdonalds-special-lb-2027-fgvi2-202611.html",
-   "date": "2026-12-29",
-   "note": "1/9まで",
-   "brand": "マクドナルド",
    "source": "campaign",
    "source_name": "キャンペーンポチ",
    "icon": null

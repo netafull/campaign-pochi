@@ -1,16 +1,16 @@
 {
  "_health": {
   "cocos": {
-   "days": 1,
-   "last_date": "2027-01-01"
+   "days": 2,
+   "last_date": "2027-01-02"
   },
   "kura": {
-   "days": 1,
-   "last_date": "2027-01-01"
+   "days": 2,
+   "last_date": "2027-01-02"
   },
   "seven": {
-   "days": 4,
-   "last_date": "2027-01-01"
+   "days": 5,
+   "last_date": "2027-01-02"
   }
  },
  "cocos": {},
